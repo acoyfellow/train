@@ -146,12 +146,49 @@ def check_arm_02():
                 raise AssertionError(f"{doc_rel} missing 02 figure {tok}")
 
 
+def check_arm_03():
+    run_node_test(os.path.join("03-frozen-ternary", "test.mjs"))
+    res_path = os.path.join(ROOT, "03-frozen-ternary", "results.json")
+    tbin_path = os.path.join(ROOT, "03-frozen-ternary", "model.tbin")
+    if not os.path.exists(res_path):
+        raise AssertionError("missing 03-frozen-ternary/results.json")
+    if not os.path.exists(tbin_path):
+        raise AssertionError("missing 03-frozen-ternary/model.tbin")
+    res = json.load(open(res_path, encoding="utf-8"))
+    verdict = res.get("verdict")
+    if verdict not in ("PASS", "KILL"):
+        raise AssertionError(f"03 invalid verdict: {verdict}")
+    t = res["ternary_sigma_delta"]
+    m = res["model"]
+    inf = res["cpu_inference_benchmark"]
+    if os.path.getsize(tbin_path) != m["packed_2bit_bytes"]:
+        raise AssertionError("03 model.tbin size mismatch")
+    if verdict == "PASS":
+        if t["test_acc"] < res["base"]["test_acc"] + 0.50:
+            raise AssertionError("03 ternary accuracy gate failed")
+        if inf["multiplications_in_linear_layers"] != 0:
+            raise AssertionError("03 linear multiplications must be 0")
+        if m["trainable_vocab_params"] != 0:
+            raise AssertionError("03 vocab must have 0 trainable params")
+    tokens = [
+        f"{t['test_acc'] * 100:.1f}%",
+        f"+{t['test_delta_pts']:.1f}",
+        f"{m['compression_vs_fp32_same_arch_x']:.1f}x",
+    ]
+    for doc_rel in ["README.md", os.path.join("03-frozen-ternary", "README.md")]:
+        text = open(os.path.join(ROOT, doc_rel), encoding="utf-8").read()
+        for tok in tokens:
+            if tok not in text:
+                raise AssertionError(f"{doc_rel} missing 03 figure {tok}")
+
+
 def main():
     check_bench()
     check_arm_01()
     check_arm_02()
+    check_arm_03()
     print(
-        "GATE PASS: bench.lock verified, 01-seed-swarm (unit + ckpt/rejoin + int8 + 1M) and 02-webgpu-swarm (WGSL parity + metal-3 tabs + hetero) all verified and READMEs match."
+        "GATE PASS: bench.lock verified, 01-seed-swarm, 02-webgpu-swarm, and 03-frozen-ternary all verified and READMEs match."
     )
 
 

@@ -9,6 +9,7 @@ fs.mkdirSync(pub, { recursive: true });
 
 const r01 = JSON.parse(fs.readFileSync(path.join(root, '01-seed-swarm', 'results.json'), 'utf8'));
 const r02 = JSON.parse(fs.readFileSync(path.join(root, '02-webgpu-swarm', 'results.json'), 'utf8'));
+const r03 = JSON.parse(fs.readFileSync(path.join(root, '03-frozen-ternary', 'results.json'), 'utf8'));
 
 for (const [src, dst] of [
   [path.join(root, '01-seed-swarm', 'model.mjs'), path.join(pub, 'model.mjs')],
@@ -24,6 +25,7 @@ const combined = {
   arms: {
     '01-seed-swarm': r01,
     '02-webgpu-swarm': r02,
+    '03-frozen-ternary': r03,
   },
 };
 fs.writeFileSync(path.join(pub, 'results.json'), JSON.stringify(combined, null, 2) + '\n', 'utf8');
@@ -99,9 +101,9 @@ footer a{color:var(--dim)}
   <div class="badges">
     <span class="pill ok">01-seed-swarm: PASS (${pct(r01.loo_roll.test_acc)})</span>
     <span class="pill ok">02-webgpu-swarm: PASS (${r02.webgpu_loo_roll.evals_per_sec} evals/s)</span>
+    <span class="pill ok">03-frozen-ternary: PASS (${pct(r03.ternary_sigma_delta.test_acc)} · 8.1 KB)</span>
     <span class="pill">0 backprop</span>
     <span class="pill">0 rented GPUs</span>
-    <span class="pill">0 weight tensors on the wire</span>
   </div>
 </header>
 
@@ -124,9 +126,9 @@ footer a{color:var(--dim)}
       <div class="s">${kb(r01.scale_1m.wire_bytes_per_step)}/step vs 33.7 MB/step Float32 sync</div>
     </div>
     <div class="stat">
-      <div class="k">Integer-only int8 weights</div>
-      <div class="v">${pct(r01.int8_egg_c_style.test_acc)}</div>
-      <div class="s">16.3 KB total (4.0x smaller) · test loss ${r01.int8_egg_c_style.test_loss.toFixed(3)}</div>
+      <div class="k">8.1 KB Ternary {-1,0,+1}</div>
+      <div class="v">${pct(r03.ternary_sigma_delta.test_acc)}</div>
+      <div class="s">+${r03.ternary_sigma_delta.test_delta_pts.toFixed(1)} pts · ${r03.ternary_sigma_delta.test_adversarial_safe_read.correct}/${r03.ternary_sigma_delta.test_adversarial_safe_read.total} adversarial · 0 linear multiplies · 0.0 drop on unseen vocab</div>
     </div>
   </div>
 </section>
@@ -216,6 +218,14 @@ footer a{color:var(--dim)}
         <td class="num"><strong>${sec(r02.webgpu_loo_roll.wall_ms)} (${r02.webgpu_loo_roll.evals_per_sec}/s)</strong></td>
         <td class="num">${kb(r02.webgpu_loo_roll.wire_bytes_per_step)} (${r02.webgpu_loo_roll.bandwidth_reduction_x}x)</td>
       </tr>
+      <tr>
+        <td><strong>03-frozen-ternary</strong></td>
+        <td>Frozen 512-bit vocab + ΣΔ ternary {-1,0,+1} (0 linear multiplies)</td>
+        <td class="num"><strong>${pct(r03.ternary_sigma_delta.test_acc)}</strong></td>
+        <td class="num"><strong>+${r03.ternary_sigma_delta.test_delta_pts.toFixed(1)}</strong></td>
+        <td class="num">${r03.cpu_inference_benchmark.ternary_add_sub_only_cmds_per_sec.toLocaleString()} cmd/s</td>
+        <td class="num"><strong>${kb(r03.model.packed_2bit_bytes)} (${r03.model.compression_vs_fp32_same_arch_x}x vs FP32)</strong></td>
+      </tr>
     </tbody>
   </table>
 
@@ -231,7 +241,6 @@ footer a{color:var(--dim)}
   <ul>
     <li><strong>Single-GPU multi-tab contention (${r02.scaling[1].speedup_vs_1}x):</strong> on one laptop, 1 tab with <code>batch=64</code> (${r02.scaling[0].wall_ms} ms, ${r02.scaling[0].evals_per_sec} evals/s) beat 4 tabs sharing the same Metal GPU (${r02.scaling[1].wall_ms} ms). Multi-tab speedup requires separate physical devices.</li>
     <li><strong>Checkpoint storage:</strong> checkpoints currently sit in DO SQLite as base64; models above ~2 MB should stream raw <code>ArrayBuffer</code> snapshots to R2.</li>
-    <li><strong>Next arm — <code>03-frozen-ternary</code>:</strong> 16 MB frozen 512-bit vocabulary + BitNet b1.58 specialist targeting 500+ tok/s on CPU.</li>
     <li><strong>Next arm — <code>04-es-mlx-lora</code>:</strong> backprop-free <code>LOO-ROLL</code> over MLX LoRA on a real small LLM under a 6 GB RSS cap, compared against backprop LoRA.</li>
   </ul>
 </section>
@@ -261,6 +270,7 @@ const llms = `# cf-edge-train
 - 01-seed-swarm int8 (egg.c-style, 16.3 KB pure Int8Array): ${pct(r01.int8_egg_c_style.test_acc)} (+${r01.int8_egg_c_style.test_delta_pts.toFixed(1)} pts), test loss ${r01.int8_egg_c_style.test_loss}
 - 01-seed-swarm 1.05M-param O(1) wire proof: ${kb(r01.scale_1m.wire_bytes_per_step)}/step vs 33.7 MB/step naive sync (${r01.scale_1m.bandwidth_reduction_x}x reduction)
 - 02-webgpu-swarm (4 headless Chrome ${r02.adapter.architecture} WGSL tabs + live DO): ${pct(r02.webgpu_loo_roll.test_acc)} (+${r02.webgpu_loo_roll.test_delta_pts.toFixed(1)} pts), ${sec(r02.webgpu_loo_roll.wall_ms)} (${r02.webgpu_loo_roll.evals_per_sec} evals/s), WGSL-vs-CPU parity ${r02.parity.max_abs_loss_diff_vs_cpu}, heterogeneous 2 GPU tabs + 2 CPU nodes PASS
+- 03-frozen-ternary (frozen 512-bit binary vocab + Sigma-Delta ternary {-1,0,+1}, 0 linear multiplies, 8.1 KB packed model.tbin): ${pct(r03.ternary_sigma_delta.test_acc)} (+${r03.ternary_sigma_delta.test_delta_pts.toFixed(1)} pts), 29/29 adversarial safe_read, 0.0 pts drop on unseen vocab, ${r03.cpu_inference_benchmark.ternary_add_sub_only_cmds_per_sec} cmds/s on 1 CPU core
 
 ## Machine endpoints
 

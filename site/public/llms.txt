@@ -11,6 +11,7 @@
 - 01-seed-swarm int8 (egg.c-style, 16.3 KB pure Int8Array): 88.5% (+70.0 pts), test loss 0.440662
 - 01-seed-swarm 1.05M-param O(1) wire proof: 14.1 KB/step vs 33.7 MB/step naive sync (2327.7x reduction)
 - 02-webgpu-swarm (4 headless Chrome metal-3 WGSL tabs + live DO): 92.5% (+73.0 pts), 2.31 s (3330.4 evals/s), WGSL-vs-CPU parity 4.092e-7, heterogeneous 2 GPU tabs + 2 CPU nodes PASS
+- 03-frozen-ternary (frozen 512-bit binary vocab + Sigma-Delta ternary {-1,0,+1}, 0 linear multiplies, 8.1 KB packed model.tbin): 96.0% (+74.0 pts), 29/29 adversarial safe_read, 0.0 pts drop on unseen vocab, 70811 cmds/s on 1 CPU core
 
 ## Machine endpoints
 

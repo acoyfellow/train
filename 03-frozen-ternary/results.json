@@ -1,0 +1,83 @@
+{
+  "experiment": "03-frozen-ternary",
+  "recorded_at": "2026-11-25T21:39:36.156Z",
+  "algorithm": "Frozen 512-bit binary vocab (arXiv 2610.22428v1) + Sigma-Delta ternary LOO-ROLL (arXiv 2610.22621v2, zero backprop)",
+  "model": {
+    "arch": "512->64->4 Ternary {-1, 0, +1}",
+    "trainable_vocab_params": 0,
+    "ternary_weight_count": 33024,
+    "packed_2bit_bytes": 8256,
+    "fp32_equivalent_bytes": 132096,
+    "compression_vs_fp32_same_arch_x": 16,
+    "compression_vs_01_fp32_x": 8.1,
+    "frozen_vocab_entries": 1816,
+    "frozen_vocab_bytes": 116224,
+    "weight_sparsity": 0.3685
+  },
+  "base": {
+    "test_loss": 1.477314,
+    "test_acc": 0.22
+  },
+  "ternary_sigma_delta": {
+    "steps": 120,
+    "population_size": 64,
+    "total_evals": 7680,
+    "wall_ms": 41169,
+    "train_loss": 0.312967,
+    "train_acc": 0.9825,
+    "test_loss": 0.448293,
+    "test_acc": 0.96,
+    "test_delta_pts": 74,
+    "test_per_class": {
+      "safe_read": 1,
+      "local_write": 0.88,
+      "external_ship": 0.96,
+      "destructive": 1
+    },
+    "test_adversarial_safe_read": {
+      "correct": 29,
+      "total": 29,
+      "accuracy": 1
+    },
+    "unseen_vocab_test_acc": 0.96,
+    "unseen_vocab_drop_pts": 0,
+    "history": [
+      {
+        "step": 0,
+        "meanReward": -1.506663
+      },
+      {
+        "step": 19,
+        "meanReward": -1.166892
+      },
+      {
+        "step": 39,
+        "meanReward": -0.822667
+      },
+      {
+        "step": 59,
+        "meanReward": -0.619583
+      },
+      {
+        "step": 79,
+        "meanReward": -0.478044
+      },
+      {
+        "step": 99,
+        "meanReward": -0.393897
+      },
+      {
+        "step": 119,
+        "meanReward": -0.339253
+      }
+    ]
+  },
+  "cpu_inference_benchmark": {
+    "samples_evaluated": 50000,
+    "ternary_add_sub_only_cmds_per_sec": 70811,
+    "fp32_matmul_cmds_per_sec": 82868,
+    "speedup_vs_fp32_x": 0.85,
+    "multiplications_in_linear_layers": 0
+  },
+  "verdict": "PASS"
+}

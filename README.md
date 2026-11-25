@@ -25,8 +25,14 @@ A 4-class **Agent Action Risk & Routing** task (`safe_read`, `local_write`, `ext
 | [`01-seed-swarm`](01-seed-swarm/) (`int8`, `egg.c`-style) | Pure `Int8Array` weights (`16.3 KB`, `4.0x` smaller) + `Int32` forward math | 1 CPU core | **88.5%** | **+70.0 pts** | 37.2 s (`206.5 evals/s`) | — | **PASS** |
 | [`01-seed-swarm`](01-seed-swarm/) (`1.05M` params) | `256→1024→768→4` MLP (`4.21 MB` weights) over live DO | Local DO + 4 CPU workers | — (bandwidth proof) | — | 2.35 s (6 steps) | **14.5 KB** (**`2327.7x`** less than full sync) | **PASS** |
 | [`02-webgpu-swarm`](02-webgpu-swarm/) | Real **WGSL compute shaders** in `/train` browser tabs + live DO coordinator (zero backprop) | 4 headless Chrome **`metal-3`** WebGPU tabs | **92.5%** | **+73.0 pts** | **2.31 s** (**`3330.4 evals/s`**) | **13.1 KB** (`40.8x` less than full sync) | **PASS** |
-| `03-frozen-ternary` | 16 MB frozen 512-bit vocab + BitNet b1.58 specialist | Planned | — | — | — | — | Planned |
+| [`03-frozen-ternary`](03-frozen-ternary/) | Frozen 512-bit binary vocab + strict `{-1,0,+1}` **`ΣΔ` ternary** (`8.1 KB` `.tbin`, `0` linear multiplies) | 1 CPU core | **96.0%** | **+74.0 pts** | `70,811 cmds/s` (`14.1 us/cmd`) | **`8.1 KB`** (`16.0x` vs FP32) | **PASS** |
 | `04-es-mlx-lora` | Backprop-free `LOO-ROLL` over MLX LoRA on M4 Air (`<= 6 GB` RSS) | Planned | — | — | — | — | Planned |
+
+---
+
+## Live site
+
+Deployed at **[train.customer0.dev](https://train.customer0.dev)** (live Cloudflare Durable Object + browser WebGPU demo, `/results.json`, `/llms.txt`).
 
 ---
 
@@ -35,7 +41,8 @@ A 4-class **Agent Action Risk & Routing** task (`safe_read`, `local_write`, `ext
 ```bash
 node 01-seed-swarm/test.mjs && node 01-seed-swarm/run.mjs
 node 02-webgpu-swarm/test.mjs && node 02-webgpu-swarm/run.mjs
+node 03-frozen-ternary/test.mjs && node 03-frozen-ternary/run.mjs
 python3 gate.py
 ```
 
-Read [`CONTRACT.md`](CONTRACT.md) for the gate rules, and [`notes/01-seed-swarm.md`](notes/01-seed-swarm.md) / [`notes/02-webgpu-swarm.md`](notes/02-webgpu-swarm.md) for honest limits.
+Read [`CONTRACT.md`](CONTRACT.md) for the gate rules, and [`notes/`](notes/) for honest limits.

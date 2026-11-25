@@ -62,9 +62,9 @@ footer a{color:var(--dim)}
   <div class="badges">
     <span class="pill ok">01-seed-swarm: PASS (92.5%)</span>
     <span class="pill ok">02-webgpu-swarm: PASS (3330.4 evals/s)</span>
+    <span class="pill ok">03-frozen-ternary: PASS (96.0% · 8.1 KB)</span>
     <span class="pill">0 backprop</span>
     <span class="pill">0 rented GPUs</span>
-    <span class="pill">0 weight tensors on the wire</span>
   </div>
 </header>
 
@@ -87,9 +87,9 @@ footer a{color:var(--dim)}
       <div class="s">14.1 KB/step vs 33.7 MB/step Float32 sync</div>
     </div>
     <div class="stat">
-      <div class="k">Integer-only int8 weights</div>
-      <div class="v">88.5%</div>
-      <div class="s">16.3 KB total (4.0x smaller) · test loss 0.441</div>
+      <div class="k">8.1 KB Ternary {-1,0,+1}</div>
+      <div class="v">96.0%</div>
+      <div class="s">+74.0 pts · 29/29 adversarial · 0 linear multiplies · 0.0 drop on unseen vocab</div>
     </div>
   </div>
 </section>
@@ -179,6 +179,14 @@ footer a{color:var(--dim)}
         <td class="num"><strong>2.31 s (3330.4/s)</strong></td>
         <td class="num">12.8 KB (40.8x)</td>
       </tr>
+      <tr>
+        <td><strong>03-frozen-ternary</strong></td>
+        <td>Frozen 512-bit vocab + ΣΔ ternary {-1,0,+1} (0 linear multiplies)</td>
+        <td class="num"><strong>96.0%</strong></td>
+        <td class="num"><strong>+74.0</strong></td>
+        <td class="num">70,811 cmd/s</td>
+        <td class="num"><strong>8.1 KB (16x vs FP32)</strong></td>
+      </tr>
     </tbody>
   </table>
 
@@ -194,7 +202,6 @@ footer a{color:var(--dim)}
   <ul>
     <li><strong>Single-GPU multi-tab contention (0.84x):</strong> on one laptop, 1 tab with <code>batch=64</code> (517 ms, 2971 evals/s) beat 4 tabs sharing the same Metal GPU (615 ms). Multi-tab speedup requires separate physical devices.</li>
     <li><strong>Checkpoint storage:</strong> checkpoints currently sit in DO SQLite as base64; models above ~2 MB should stream raw <code>ArrayBuffer</code> snapshots to R2.</li>
-    <li><strong>Next arm — <code>03-frozen-ternary</code>:</strong> 16 MB frozen 512-bit vocabulary + BitNet b1.58 specialist targeting 500+ tok/s on CPU.</li>
     <li><strong>Next arm — <code>04-es-mlx-lora</code>:</strong> backprop-free <code>LOO-ROLL</code> over MLX LoRA on a real small LLM under a 6 GB RSS cap, compared against backprop LoRA.</li>
   </ul>
 </section>
