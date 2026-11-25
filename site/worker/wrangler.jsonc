@@ -1,8 +1,15 @@
 {
   "name": "cf-edge-train-site",
+  "account_id": "29db7c74093386544fed8046ef083a4b",
   "main": "index.mjs",
   "compatibility_date": "2026-04-01",
   "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "train.customer0.dev",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "../public",
     "binding": "ASSETS"

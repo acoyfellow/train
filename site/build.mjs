@@ -93,7 +93,7 @@ footer a{color:var(--dim)}
 <body>
 <div class="wrap">
 <header>
-  <div class="kicker">customer0 · spike 13 · preview</div>
+  <div class="kicker">customer0 · train.customer0.dev</div>
   <h1>cf-edge-train</h1>
   <p class="lead">Train small models without H100s or backpropagation. A Cloudflare Durable Object coordinates forward-only rank-1 Evolution Strategies (<code>LOO-ROLL</code>) using only <code>[seed, scale]</code> tuples over HTTP — across CPU processes, integer-only <code>int8</code> workers, and browser WebGPU compute shaders.</p>
   <div class="badges">
@@ -240,7 +240,7 @@ footer a{color:var(--dim)}
   <a href="/results.json">results.json</a>
   <a href="/llms.txt">llms.txt</a>
   <a href="/health">health</a>
-  <span>local preview · zero tokens · zero deploys</span>
+  <span>train.customer0.dev · zero rented GPUs · zero backprop</span>
 </footer>
 </div>
 <script type="module" src="/demo.mjs"></script>

@@ -146,8 +146,8 @@ export class SwarmCoordinator extends DurableObject {
       this.config = {
         initSeed: cfg.initSeed ?? 1337,
         baseSeed: cfg.baseSeed ?? 424242,
-        populationSize: cfg.populationSize ?? 64,
-        totalSteps: cfg.totalSteps ?? 100,
+        populationSize: Math.max(4, Math.min(128, Number(cfg.populationSize ?? 64))),
+        totalSteps: Math.max(1, Math.min(200, Number(cfg.totalSteps ?? 100))),
         sigma: cfg.sigma ?? 0.08,
         lr: cfg.lr ?? 0.04,
         checkpointEvery: cfg.checkpointEvery ?? 0,
