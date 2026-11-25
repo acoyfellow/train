@@ -52,15 +52,20 @@ export class SwarmCoordinator extends DurableObject {
         step INTEGER PRIMARY KEY,
         payload TEXT NOT NULL
       );
+      CREATE TABLE IF NOT EXISTS checkpoints (
+        step INTEGER PRIMARY KEY,
+        payload TEXT NOT NULL
+      );
     `);
     this.config = null;
     this.step = 0;
     this.seeds = [];
-    this.assigned = new Set();
+    this.assignedAt = new Map();
     this.rewards = new Map();
     this.totalBytesIn = 0;
     this.totalBytesOut = 0;
     this.totalReports = 0;
+    this.latestCheckpointStep = 0;
     this.restore();
   }
 
@@ -72,6 +77,7 @@ export class SwarmCoordinator extends DurableObject {
       if (row.key === 'bytesIn') this.totalBytesIn = Number(row.val);
       if (row.key === 'bytesOut') this.totalBytesOut = Number(row.val);
       if (row.key === 'reports') this.totalReports = Number(row.val);
+      if (row.key === 'latestCheckpointStep') this.latestCheckpointStep = Number(row.val);
     }
     if (this.config !== null && this.step < this.config.totalSteps) {
       this.seeds = stepSeeds(this.config.baseSeed, this.step, this.config.populationSize);
@@ -86,13 +92,18 @@ export class SwarmCoordinator extends DurableObject {
     );
   }
 
-  respond(obj, status = 200) {
+  respond(obj, status = 200, countBytes = true) {
     const text = JSON.stringify(obj);
-    this.totalBytesOut += text.length;
-    this.saveMeta('bytesOut', this.totalBytesOut);
+    if (countBytes) {
+      this.totalBytesOut += text.length;
+      this.saveMeta('bytesOut', this.totalBytesOut);
+    }
     return new Response(text, {
       status,
-      headers: { 'content-type': 'application/json' },
+      headers: {
+        'content-type': 'application/json',
+        'access-control-allow-origin': '*',
+      },
     });
   }
 
@@ -104,19 +115,34 @@ export class SwarmCoordinator extends DurableObject {
   }
 
   async fetch(request) {
+    if (request.method === 'OPTIONS') {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          'access-control-allow-origin': '*',
+          'access-control-allow-methods': 'GET, POST, OPTIONS',
+          'access-control-allow-headers': 'content-type',
+        },
+      });
+    }
+
     const url = new URL(request.url);
     const path = url.pathname;
     let bodyText = '';
+    const isTrainingTraffic = path === '/claim' || path === '/report';
     if (request.method === 'POST') {
       bodyText = await request.text();
-      this.totalBytesIn += bodyText.length;
-      this.saveMeta('bytesIn', this.totalBytesIn);
+      if (isTrainingTraffic) {
+        this.totalBytesIn += bodyText.length;
+        this.saveMeta('bytesIn', this.totalBytesIn);
+      }
     }
 
     if (path === '/init' && request.method === 'POST') {
       const cfg = JSON.parse(bodyText);
       this.sql.exec('DELETE FROM meta');
       this.sql.exec('DELETE FROM ledger');
+      this.sql.exec('DELETE FROM checkpoints');
       this.config = {
         initSeed: cfg.initSeed ?? 1337,
         baseSeed: cfg.baseSeed ?? 424242,
@@ -124,39 +150,81 @@ export class SwarmCoordinator extends DurableObject {
         totalSteps: cfg.totalSteps ?? 100,
         sigma: cfg.sigma ?? 0.08,
         lr: cfg.lr ?? 0.04,
+        checkpointEvery: cfg.checkpointEvery ?? 0,
+        leaseMs: cfg.leaseMs ?? 1500,
       };
       this.step = 0;
       this.seeds = stepSeeds(this.config.baseSeed, 0, this.config.populationSize);
-      this.assigned = new Set();
+      this.assignedAt = new Map();
       this.rewards = new Map();
-      this.totalBytesIn = bodyText.length;
+      this.totalBytesIn = 0;
       this.totalBytesOut = 0;
       this.totalReports = 0;
+      this.latestCheckpointStep = 0;
       this.saveMeta('config', JSON.stringify(this.config));
       this.saveMeta('step', 0);
-      this.saveMeta('bytesIn', this.totalBytesIn);
+      this.saveMeta('bytesIn', 0);
       this.saveMeta('bytesOut', 0);
       this.saveMeta('reports', 0);
-      return this.respond({ ok: true, config: this.config });
+      this.saveMeta('latestCheckpointStep', 0);
+      return this.respond({ ok: true, config: this.config }, 200, false);
     }
 
     if (this.config === null) {
-      return this.respond({ error: 'not initialized' }, 400);
+      return this.respond({ error: 'not initialized' }, 400, false);
+    }
+
+    if (path === '/checkpoint' && request.method === 'POST') {
+      const req = JSON.parse(bodyText);
+      const ckptStep = Number(req.step);
+      if (ckptStep > this.latestCheckpointStep && typeof req.weightsBase64 === 'string') {
+        this.sql.exec(
+          'INSERT OR REPLACE INTO checkpoints (step, payload) VALUES (?, ?)',
+          ckptStep,
+          req.weightsBase64,
+        );
+        this.latestCheckpointStep = ckptStep;
+        this.saveMeta('latestCheckpointStep', ckptStep);
+      }
+      return this.respond({ ok: true, latestCheckpointStep: this.latestCheckpointStep }, 200, false);
+    }
+
+    if (path === '/checkpoint/latest' && request.method === 'GET') {
+      const rows = this.sql
+        .exec('SELECT step, payload FROM checkpoints ORDER BY step DESC LIMIT 1')
+        .toArray();
+      if (rows.length === 0) {
+        return this.respond({ step: 0, weightsBase64: null }, 200, false);
+      }
+      return this.respond({ step: Number(rows[0].step), weightsBase64: rows[0].payload }, 200, false);
     }
 
     if (path === '/claim' && request.method === 'POST') {
       const req = JSON.parse(bodyText);
       const sinceStep = Number(req.sinceStep ?? 0);
       const batchSize = Math.max(1, Math.min(Number(req.batchSize ?? 8), this.config.populationSize));
-      const updates = this.missedUpdates(sinceStep);
+      const useCheckpoint = sinceStep < this.latestCheckpointStep;
+      const updates = useCheckpoint ? [] : this.missedUpdates(sinceStep);
       const done = this.step >= this.config.totalSteps;
       if (done) {
-        return this.respond({ done: true, step: this.step, seeds: [], updates });
+        return this.respond({
+          done: true,
+          step: this.step,
+          seeds: [],
+          updates,
+          latestCheckpointStep: this.latestCheckpointStep,
+          needCheckpoint: useCheckpoint,
+          needCheckpointUpload: false,
+        });
       }
+      const now = Date.now();
+      const leaseMs = this.config.leaseMs ?? 1500;
       const picked = [];
       for (const seed of this.seeds) {
-        if (!this.rewards.has(seed) && !this.assigned.has(seed)) {
-          this.assigned.add(seed);
+        if (this.rewards.has(seed)) continue;
+        const leased = this.assignedAt.get(seed);
+        if (leased === undefined || now - leased > leaseMs) {
+          this.assignedAt.set(seed, now);
           picked.push(seed);
           if (picked.length >= batchSize) break;
         }
@@ -164,17 +232,24 @@ export class SwarmCoordinator extends DurableObject {
       if (picked.length === 0) {
         for (const seed of this.seeds) {
           if (!this.rewards.has(seed)) {
+            this.assignedAt.set(seed, now);
             picked.push(seed);
             if (picked.length >= batchSize) break;
           }
         }
       }
+      const ckptEvery = this.config.checkpointEvery ?? 0;
+      const needCheckpointUpload =
+        ckptEvery > 0 && this.step > 0 && this.step % ckptEvery === 0 && this.latestCheckpointStep < this.step;
       return this.respond({
         done: false,
         step: this.step,
         sigma: this.config.sigma,
         seeds: picked,
         updates,
+        latestCheckpointStep: this.latestCheckpointStep,
+        needCheckpoint: useCheckpoint,
+        needCheckpointUpload,
       });
     }
 
@@ -211,7 +286,7 @@ export class SwarmCoordinator extends DurableObject {
           );
           this.step += 1;
           this.saveMeta('step', this.step);
-          this.assigned = new Set();
+          this.assignedAt = new Map();
           this.rewards = new Map();
           this.seeds =
             this.step < this.config.totalSteps
@@ -230,23 +305,28 @@ export class SwarmCoordinator extends DurableObject {
 
     if (path === '/status' && request.method === 'GET') {
       const ledger = this.missedUpdates(0);
-      return this.respond({
-        config: this.config,
-        step: this.step,
-        done: this.step >= this.config.totalSteps,
-        totalReports: this.totalReports,
-        totalBytesIn: this.totalBytesIn,
-        totalBytesOut: this.totalBytesOut,
-        history: ledger.map((item) => ({
-          step: item.step,
-          meanReward: item.meanReward,
-          bestReward: item.bestReward,
-        })),
-        ledger,
-      });
+      return this.respond(
+        {
+          config: this.config,
+          step: this.step,
+          done: this.step >= this.config.totalSteps,
+          totalReports: this.totalReports,
+          totalBytesIn: this.totalBytesIn,
+          totalBytesOut: this.totalBytesOut,
+          latestCheckpointStep: this.latestCheckpointStep,
+          history: ledger.map((item) => ({
+            step: item.step,
+            meanReward: item.meanReward,
+            bestReward: item.bestReward,
+          })),
+          ledger,
+        },
+        200,
+        false,
+      );
     }
 
-    return this.respond({ error: 'not found' }, 404);
+    return this.respond({ error: 'not found' }, 404, false);
   }
 }
 

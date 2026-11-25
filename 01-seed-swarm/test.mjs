@@ -3,6 +3,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  encodeDatasetInt8,
+  evaluateBaseInt8,
+  evaluatePerturbedInt8,
+  initWeightsInt8,
+} from './int8-model.mjs';
+import {
   applyRank1Update,
   applyStepLedger,
   cloneWeights,
@@ -10,7 +16,9 @@ import {
   evaluateBase,
   evaluatePerturbed,
   initWeights,
+  packWeightsBase64,
   replayLedger,
+  unpackWeightsBase64,
 } from './model.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -62,8 +70,32 @@ for (let i = 0; i < replayed.w2.length; i += 1) {
   assert.equal(replayed.w2[i], incremental.w2[i]);
 }
 
+const packed = packWeightsBase64(replayed);
+const unpacked = unpackWeightsBase64(packed);
+for (let i = 0; i < replayed.w1.length; i += 1) {
+  assert.equal(unpacked.w1[i], replayed.w1[i]);
+}
+for (let i = 0; i < replayed.w2.length; i += 1) {
+  assert.equal(unpacked.w2[i], replayed.w2[i]);
+}
+
+const datasetInt8 = encodeDatasetInt8(rows);
+const int8A = initWeightsInt8(1337);
+const int8B = initWeightsInt8(1337);
+const scoreA = evaluatePerturbedInt8(int8A, datasetInt8, 55555, 6);
+const scoreB = evaluatePerturbedInt8(int8B, datasetInt8, 55555, 6);
+assert.equal(scoreA.loss, scoreB.loss);
+assert.equal(evaluateBaseInt8(int8A, datasetInt8).loss, evaluateBaseInt8(int8B, datasetInt8).loss);
+
 const forbidden = /\b(backward|autograd|torch|tensorflow|jax\.grad|computeGrad)\b/i;
-const files = ['model.mjs', 'worker-node.mjs', 'run.mjs', path.join('worker', 'index.mjs')];
+const files = [
+  'model.mjs',
+  'int8-model.mjs',
+  'scale-1m.mjs',
+  'worker-node.mjs',
+  'run.mjs',
+  path.join('worker', 'index.mjs'),
+];
 for (const rel of files) {
   const full = path.join(here, rel);
   if (!fs.existsSync(full)) continue;
@@ -71,4 +103,6 @@ for (const rel of files) {
   assert.equal(forbidden.test(src), false, `forbidden gradient routine in ${rel}`);
 }
 
-console.log('01-seed-swarm unit tests passed: rank1 identity, seed-replay determinism, zero-backprop audit');
+console.log(
+  '01-seed-swarm unit tests passed: rank1 identity, seed-replay determinism, checkpoint roundtrip, int8 determinism, zero-backprop audit',
+);

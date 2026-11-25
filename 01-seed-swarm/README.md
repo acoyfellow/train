@@ -2,28 +2,28 @@
 
 **Zero-backprop, zero-GPU neural network training coordinated by a Cloudflare Durable Object.**
 
-A single Durable Object (`SwarmCoordinator`, backed by DO SQLite) coordinates parallel CPU workers using **LOO-ROLL** (low-rank leave-one-out Evolution Strategies, arXiv `2609.10980v2`) and **seed-replay synchronization** (`ZOCheck` style, arXiv `2609.27189v1`):
+A single Durable Object (`SwarmCoordinator`, backed by DO SQLite) coordinates parallel CPU workers using **LOO-ROLL** (low-rank leave-one-out Evolution Strategies, arXiv `2609.10980v2`), **seed-replay synchronization** (`ZOCheck`, arXiv `2609.27189v1`), and **periodic checkpoints**:
 
 1. Every worker initializes identical weights from `initSeed = 1337`.
-2. The DO hands out integer candidate seeds (`POST /claim`).
+2. The DO hands out integer candidate seeds (`POST /claim`) with a lease timeout (`leaseMs`) so crashed workers' seeds are automatically reclaimed.
 3. Each worker evaluates `(W + sigma * u(s) v(s)^T) x` in **forward-only** mode as `W x + (sigma * (v . x)) * u` — no matrix copy, no autograd, no gradient buffers.
-4. Workers post back `{ seed, reward }` (`POST /report`).
-5. Once 64 rewards arrive, the DO computes leave-one-out advantages, writes `[[seed, scale], ...]` to its SQLite `ledger`, and advances the step.
-6. Workers catch up by replaying missed `[seed, scale]` tuples locally. **No weight matrix or gradient tensor ever crosses HTTP.**
+4. Workers post `{ seed, reward }` (`POST /report`). Once 64 rewards arrive, the DO writes `[[seed, scale], ...]` to SQLite `ledger` and advances the step.
+5. Every `checkpointEvery` steps, a worker uploads a binary checkpoint to DO SQLite (`POST /checkpoint`). Late-joining or restarted workers jump straight to `GET /checkpoint/latest` and replay only the tail steps.
 
 ---
 
 ## Results (from `results.json`)
 
-| Metric | Base | Random search (7,680 evals) | LOO-ROLL DO swarm (8 workers, 120 steps) |
-|---|---|---|---|
-| Held-out test accuracy | **19.5%** | **20.5%** | **92.5%** (**+73.0 pts**) |
-| Held-out test loss | 1.396 | 1.380 | **0.458** |
-| Train accuracy | 19.8% | 29.8% | **96.8%** |
-| Wall time | — | 38.2 s | **14.5 s** |
-| Wire bytes / step (all 8 workers) | — | — | **22.3 KB** (`48.0x` reduction vs full Float32 sync) |
+| Metric | Base | Random search (7,680 evals) | LOO-ROLL DO swarm (Float32, 8 workers) | LOO-ROLL `int8` (`egg.c`-style, 1 CPU) |
+|---|---|---|---|---|
+| Weight bytes | 66.8 KB | 66.8 KB | 66.8 KB | **16.3 KB** (`4.0x` smaller) |
+| Held-out test accuracy | **19.5%** | **20.5%** | **92.5%** (**+73.0 pts**) | **88.5%** (**+70.0 pts** from 18.5%) |
+| Held-out test loss | 1.396 | 1.380 | 0.458 | **0.441** |
+| Train accuracy | 19.8% | 29.8% | 96.8% | 93.3% |
+| Wall time | — | 37.6 s | **11.4 s** | 37.2 s (`206.5 evals/s`) |
+| Wire bytes / step | — | — | **23.6 KB** (`45.2x` less than Float32 sync) | — |
 
-### Per-class held-out test accuracy
+### Per-class held-out test accuracy (Float32 DO swarm)
 
 | Class | Accuracy |
 |---|---|
@@ -37,9 +37,22 @@ A single Durable Object (`SwarmCoordinator`, backed by DO SQLite) coordinates pa
 
 | Workers | Wall time | Evals / sec | Speedup vs 1 worker | Total wire bytes |
 |---|---|---|---|---|
-| 1 | 8.14 s | 188.8 | 1.00x | 133.6 KB |
-| 4 | 4.11 s | 373.5 | 1.98x | 338.6 KB |
-| 8 | 3.25 s | 472.6 | **2.50x** | 535.9 KB |
+| 1 | 7.84 s | 195.9 | 1.00x | 135.4 KB |
+| 4 | 4.01 s | 383.5 | 1.96x | 355.0 KB |
+| 8 | 3.08 s | 499.0 | **2.55x** | 565.5 KB |
+
+### Fault tolerance (mid-run `SIGKILL` + checkpoint rejoin)
+
+- 30-step DO run (`checkpointEvery = 10`, `leaseMs = 600`), 4 workers started.
+- **2 of 4 workers `SIGKILL`ed at step 10**; 2 fresh replacement workers joined.
+- Replacement workers downloaded checkpoint at **step 20** (skipping step-0 replay), completed all **`1,920 / 1,920`** reports in `3.94 s`, and checkpoint+tail weights matched full step-0 replay with **`max_weight_diff = 0`** (bit-for-bit identical).
+
+### O(1) wire bandwidth at `1,053,444` parameters (`256→1024→768→4` MLP, `4.21 MB` weights)
+
+- 4 CPU workers × 6 steps × 64 candidates against the live DO (`2.35 s`):
+  - Measured DO wire traffic: **`14.5 KB/step`**
+  - Naive Float32 full-tensor sync (4 workers upload + download): **`33.71 MB/step`**
+  - Measured reduction: **`2327.7x`** — confirming wire traffic depends on population size `K`, not parameter count `P`.
 
 ---
 
@@ -49,5 +62,3 @@ A single Durable Object (`SwarmCoordinator`, backed by DO SQLite) coordinates pa
 node 01-seed-swarm/test.mjs
 node 01-seed-swarm/run.mjs
 ```
-
-`run.mjs` starts local `wrangler dev` on port `8797`, runs the untrained baseline, random search, the 120-step 8-worker DO swarm, and the 1/4/8-worker scaling suite, writes `results.json`, and stops `wrangler dev`.

@@ -1,6 +1,6 @@
 {
   "experiment": "01-seed-swarm",
-  "recorded_at": "2026-11-25T11:12:48.454Z",
+  "recorded_at": "2026-11-25T18:26:13.872Z",
   "coordinator": "Cloudflare Worker + Durable Object (local wrangler dev SQLite)",
   "algorithm": "LOO-ROLL rank-1 Evolution Strategies + ZOCheck seed-replay (zero backprop)",
   "model": {
@@ -14,7 +14,8 @@
     "total_steps": 120,
     "sigma": 0.04,
     "lr": 0.0025,
-    "workers": 8
+    "workers": 8,
+    "checkpoint_every": 40
   },
   "base": {
     "train_loss": 1.391598,
@@ -29,7 +30,7 @@
     "train_acc": 0.2975,
     "test_loss": 1.380241,
     "test_acc": 0.205,
-    "wall_ms": 38158
+    "wall_ms": 37649
   },
   "loo_roll": {
     "train_loss": 0.314581,
@@ -48,14 +49,15 @@
       "accuracy": 0.8621
     },
     "test_delta_pts": 73,
-    "wall_ms": 14527,
+    "wall_ms": 11425,
     "total_evals": 7680,
-    "wire_bytes_in": 824908,
-    "wire_bytes_out": 1847692,
-    "wire_bytes_total": 2672600,
-    "wire_bytes_per_step": 22272,
+    "wire_bytes_in": 854105,
+    "wire_bytes_out": 1983614,
+    "wire_bytes_total": 2837719,
+    "wire_bytes_per_step": 23648,
     "raw_full_sync_bytes_per_step": 1069312,
-    "bandwidth_reduction_x": 48,
+    "bandwidth_reduction_x": 45.2,
+    "latest_checkpoint_step": 80,
     "history_sample": [
       {
         "step": 0,
@@ -99,29 +101,71 @@
       "workers": 1,
       "steps": 24,
       "evals": 1536,
-      "wall_ms": 8137,
-      "evals_per_sec": 188.8,
-      "wire_bytes_total": 133643,
+      "wall_ms": 7840,
+      "evals_per_sec": 195.9,
+      "wire_bytes_total": 135355,
       "speedup_vs_1": 1
     },
     {
       "workers": 4,
       "steps": 24,
       "evals": 1536,
-      "wall_ms": 4113,
-      "evals_per_sec": 373.5,
-      "wire_bytes_total": 338637,
-      "speedup_vs_1": 1.98
+      "wall_ms": 4005,
+      "evals_per_sec": 383.5,
+      "wire_bytes_total": 355029,
+      "speedup_vs_1": 1.96
     },
     {
       "workers": 8,
       "steps": 24,
       "evals": 1536,
-      "wall_ms": 3250,
-      "evals_per_sec": 472.6,
-      "wire_bytes_total": 535872,
-      "speedup_vs_1": 2.5
+      "wall_ms": 3078,
+      "evals_per_sec": 499,
+      "wire_bytes_total": 565475,
+      "speedup_vs_1": 2.55
     }
   ],
+  "fault_tolerance": {
+    "total_steps": 30,
+    "checkpoint_every": 10,
+    "killed_workers": 2,
+    "kill_at_step": 10,
+    "latest_checkpoint_step": 20,
+    "rejoin_loaded_checkpoint_step": 20,
+    "rejoin_tail_replayed_steps": 19,
+    "total_reports": 1920,
+    "expected_reports": 1920,
+    "max_weight_diff_ckpt_vs_full": 0,
+    "wall_ms": 3940,
+    "passed": true
+  },
+  "int8_egg_c_style": {
+    "weight_bytes": 16708,
+    "memory_reduction_vs_fp32_x": 4,
+    "steps": 120,
+    "population_size": 64,
+    "total_evals": 7680,
+    "wall_ms": 37188,
+    "evals_per_sec": 206.5,
+    "base_test_acc": 0.185,
+    "train_acc": 0.9325,
+    "test_acc": 0.885,
+    "test_loss": 0.440662,
+    "test_delta_pts": 70
+  },
+  "scale_1m": {
+    "arch": "256->1024->768->4 MLP",
+    "param_count": 1053444,
+    "float32_weight_bytes": 4213776,
+    "workers": 4,
+    "steps": 6,
+    "population_size": 64,
+    "total_evals": 384,
+    "wall_ms": 2354,
+    "wire_bytes_total": 86890,
+    "wire_bytes_per_step": 14482,
+    "raw_full_sync_bytes_per_step": 33710208,
+    "bandwidth_reduction_x": 2327.7
+  },
   "verdict": "PASS"
 }

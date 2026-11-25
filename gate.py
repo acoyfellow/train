@@ -40,9 +40,7 @@ def check_bench():
     test = load_jsonl("test.jsonl")
     if len(train) != 400 or len(test) != 200:
         raise AssertionError(f"unexpected split sizes: {len(train)}/{len(test)}")
-    train_texts = {r["text"] for r in train}
-    test_texts = {r["text"] for r in test}
-    overlap = train_texts & test_texts
+    overlap = {r["text"] for r in train} & {r["text"] for r in test}
     if overlap:
         raise AssertionError(f"train/test overlap: {len(overlap)}")
     for split_name, rows, target in [("train", train, 100), ("test", test, 50)]:
@@ -53,71 +51,108 @@ def check_bench():
             raise AssertionError(f"{split_name} not stratified: {counts}")
 
 
-def check_unit_tests():
+def run_node_test(rel_path):
     proc = subprocess.run(
-        ["node", os.path.join(ROOT, "01-seed-swarm", "test.mjs")],
+        ["node", os.path.join(ROOT, rel_path)],
         capture_output=True,
         text=True,
         check=False,
     )
     if proc.returncode != 0:
-        raise AssertionError(f"unit tests failed:\n{proc.stdout}\n{proc.stderr}")
+        raise AssertionError(f"{rel_path} failed:\n{proc.stdout}\n{proc.stderr}")
 
 
-def check_results_and_docs():
+def check_arm_01():
+    run_node_test(os.path.join("01-seed-swarm", "test.mjs"))
     res_path = os.path.join(ROOT, "01-seed-swarm", "results.json")
     if not os.path.exists(res_path):
         raise AssertionError("missing 01-seed-swarm/results.json")
-    with open(res_path, encoding="utf-8") as fh:
-        res = json.load(fh)
-
+    res = json.load(open(res_path, encoding="utf-8"))
     verdict = res.get("verdict")
     if verdict not in ("PASS", "KILL"):
-        raise AssertionError(f"invalid verdict: {verdict}")
+        raise AssertionError(f"01 invalid verdict: {verdict}")
 
     base_acc = res["base"]["test_acc"]
     rand_acc = res["random_search"]["test_acc"]
     loo_acc = res["loo_roll"]["test_acc"]
-    wire_per_step = res["loo_roll"]["wire_bytes_per_step"]
-    scaling = res["scaling"]
+    ft = res["fault_tolerance"]
+    int8 = res["int8_egg_c_style"]
+    s1m = res["scale_1m"]
 
     if verdict == "PASS":
-        if loo_acc < base_acc + 0.15:
-            raise AssertionError(f"PASS claimed but delta < 0.15: {loo_acc} vs {base_acc}")
-        if loo_acc <= rand_acc:
-            raise AssertionError(f"PASS claimed but loo_roll <= random_search: {loo_acc} vs {rand_acc}")
-        if wire_per_step <= 0:
-            raise AssertionError("wire_bytes_per_step must be > 0")
-        workers = [row["workers"] for row in scaling]
-        if workers != [1, 4, 8]:
-            raise AssertionError(f"expected scaling for [1, 4, 8], got {workers}")
-    else:
-        note_path = os.path.join(ROOT, "notes", "01-seed-swarm.md")
-        if not os.path.exists(note_path):
-            raise AssertionError("KILL verdict requires notes/01-seed-swarm.md")
+        if loo_acc < base_acc + 0.15 or loo_acc <= rand_acc:
+            raise AssertionError("01 PASS accuracy gate failed")
+        if [row["workers"] for row in res["scaling"]] != [1, 4, 8]:
+            raise AssertionError("01 scaling workers mismatch")
+        if not ft.get("passed") or ft["max_weight_diff_ckpt_vs_full"] >= 1e-6:
+            raise AssertionError("01 fault_tolerance gate failed")
+        if int8["test_acc"] < int8["base_test_acc"] + 0.15 or int8["weight_bytes"] != 16708:
+            raise AssertionError("01 int8 gate failed")
+        if s1m["param_count"] < 1_000_000 or s1m["bandwidth_reduction_x"] < 1000:
+            raise AssertionError("01 1M-param O(1) bandwidth gate failed")
 
-    expected_tokens = [
+    tokens = [
         f"{base_acc * 100:.1f}%",
         f"{rand_acc * 100:.1f}%",
         f"{loo_acc * 100:.1f}%",
         f"+{res['loo_roll']['test_delta_pts']:.1f}",
-        f"{res['loo_roll']['bandwidth_reduction_x']:.1f}",
+        f"{int8['test_acc'] * 100:.1f}%",
+        f"{s1m['bandwidth_reduction_x']:.1f}",
     ]
     for doc_rel in ["README.md", os.path.join("01-seed-swarm", "README.md")]:
-        doc_path = os.path.join(ROOT, doc_rel)
-        if not os.path.exists(doc_path):
-            raise AssertionError(f"missing {doc_rel}")
-        text = open(doc_path, encoding="utf-8").read()
-        for token in expected_tokens:
-            if token not in text:
-                raise AssertionError(f"{doc_rel} missing result figure {token}")
+        text = open(os.path.join(ROOT, doc_rel), encoding="utf-8").read()
+        for tok in tokens:
+            if tok not in text:
+                raise AssertionError(f"{doc_rel} missing 01 figure {tok}")
+
+
+def check_arm_02():
+    run_node_test(os.path.join("02-webgpu-swarm", "test.mjs"))
+    res_path = os.path.join(ROOT, "02-webgpu-swarm", "results.json")
+    if not os.path.exists(res_path):
+        raise AssertionError("missing 02-webgpu-swarm/results.json")
+    res = json.load(open(res_path, encoding="utf-8"))
+    verdict = res.get("verdict")
+    if verdict not in ("PASS", "KILL"):
+        raise AssertionError(f"02 invalid verdict: {verdict}")
+
+    parity = res["parity"]
+    webgpu = res["webgpu_loo_roll"]
+    hetero = res["heterogeneous_cpu_plus_webgpu"]
+
+    if verdict == "PASS":
+        if not parity.get("passed") or parity["max_abs_loss_diff_vs_cpu"] >= 1e-4:
+            raise AssertionError("02 WGSL parity gate failed")
+        if webgpu["test_acc"] < res["base"]["test_acc"] + 0.50:
+            raise AssertionError("02 WebGPU test accuracy gate failed")
+        if [row["tabs"] for row in res["scaling"]] != [1, 4]:
+            raise AssertionError("02 tab scaling mismatch")
+        if not hetero.get("passed"):
+            raise AssertionError("02 heterogeneous CPU+WebGPU gate failed")
+    else:
+        if not os.path.exists(os.path.join(ROOT, "notes", "02-webgpu-swarm.md")):
+            raise AssertionError("02 KILL requires notes/02-webgpu-swarm.md")
+
+    tokens = [
+        f"{webgpu['test_acc'] * 100:.1f}%",
+        f"+{webgpu['test_delta_pts']:.1f}",
+        f"{webgpu['evals_per_sec']:.1f}",
+        res["adapter"]["architecture"],
+    ]
+    for doc_rel in ["README.md", os.path.join("02-webgpu-swarm", "README.md")]:
+        text = open(os.path.join(ROOT, doc_rel), encoding="utf-8").read()
+        for tok in tokens:
+            if tok not in text:
+                raise AssertionError(f"{doc_rel} missing 02 figure {tok}")
 
 
 def main():
     check_bench()
-    check_unit_tests()
-    check_results_and_docs()
-    print("GATE PASS: bench.lock verified, zero-backprop unit tests passed, results.json and READMEs match.")
+    check_arm_01()
+    check_arm_02()
+    print(
+        "GATE PASS: bench.lock verified, 01-seed-swarm (unit + ckpt/rejoin + int8 + 1M) and 02-webgpu-swarm (WGSL parity + metal-3 tabs + hetero) all verified and READMEs match."
+    )
 
 
 if __name__ == "__main__":

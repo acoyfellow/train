@@ -325,3 +325,30 @@ export function replayLedger(initSeed, ledger) {
   }
   return weights;
 }
+
+export function packWeightsBase64(weights) {
+  const flat = new Float32Array(PARAM_COUNT);
+  let offset = 0;
+  flat.set(weights.w1, offset);
+  offset += weights.w1.length;
+  flat.set(weights.b1, offset);
+  offset += weights.b1.length;
+  flat.set(weights.w2, offset);
+  offset += weights.w2.length;
+  flat.set(weights.b2, offset);
+  return Buffer.from(flat.buffer, flat.byteOffset, flat.byteLength).toString('base64');
+}
+
+export function unpackWeightsBase64(b64) {
+  const buf = Buffer.from(b64, 'base64');
+  const flat = new Float32Array(buf.buffer, buf.byteOffset, buf.byteLength / 4);
+  let offset = 0;
+  const w1 = new Float32Array(flat.subarray(offset, offset + HIDDEN_DIM * INPUT_DIM));
+  offset += HIDDEN_DIM * INPUT_DIM;
+  const b1 = new Float32Array(flat.subarray(offset, offset + HIDDEN_DIM));
+  offset += HIDDEN_DIM;
+  const w2 = new Float32Array(flat.subarray(offset, offset + NUM_CLASSES * HIDDEN_DIM));
+  offset += NUM_CLASSES * HIDDEN_DIM;
+  const b2 = new Float32Array(flat.subarray(offset, offset + NUM_CLASSES));
+  return { w1, b1, w2, b2 };
+}

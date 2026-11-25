@@ -1,0 +1,28 @@
+{
+  "name": "cf-edge-train-webgpu-swarm",
+  "main": "index.mjs",
+  "compatibility_date": "2026-04-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": "../public",
+    "binding": "ASSETS"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SWARM",
+        "class_name": "SwarmCoordinator"
+      },
+      {
+        "name": "ASSET_STORE",
+        "class_name": "AssetStore"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["SwarmCoordinator", "AssetStore"]
+    }
+  ]
+}
