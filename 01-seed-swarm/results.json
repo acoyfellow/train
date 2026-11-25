@@ -1,0 +1,127 @@
+{
+  "experiment": "01-seed-swarm",
+  "recorded_at": "2026-11-25T11:12:48.454Z",
+  "coordinator": "Cloudflare Worker + Durable Object (local wrangler dev SQLite)",
+  "algorithm": "LOO-ROLL rank-1 Evolution Strategies + ZOCheck seed-replay (zero backprop)",
+  "model": {
+    "arch": "256->64->4 MLP",
+    "param_count": 16708,
+    "float32_weight_bytes": 66832
+  },
+  "hyperparams": {
+    "init_seed": 1337,
+    "population_size": 64,
+    "total_steps": 120,
+    "sigma": 0.04,
+    "lr": 0.0025,
+    "workers": 8
+  },
+  "base": {
+    "train_loss": 1.391598,
+    "train_acc": 0.1975,
+    "test_loss": 1.395587,
+    "test_acc": 0.195
+  },
+  "random_search": {
+    "total_evals": 7680,
+    "best_seed": 3558836878,
+    "train_loss": 1.371711,
+    "train_acc": 0.2975,
+    "test_loss": 1.380241,
+    "test_acc": 0.205,
+    "wall_ms": 38158
+  },
+  "loo_roll": {
+    "train_loss": 0.314581,
+    "train_acc": 0.9675,
+    "test_loss": 0.457545,
+    "test_acc": 0.925,
+    "test_per_class": {
+      "safe_read": 0.92,
+      "local_write": 0.88,
+      "external_ship": 0.92,
+      "destructive": 0.98
+    },
+    "test_adversarial_safe_read": {
+      "correct": 25,
+      "total": 29,
+      "accuracy": 0.8621
+    },
+    "test_delta_pts": 73,
+    "wall_ms": 14527,
+    "total_evals": 7680,
+    "wire_bytes_in": 824908,
+    "wire_bytes_out": 1847692,
+    "wire_bytes_total": 2672600,
+    "wire_bytes_per_step": 22272,
+    "raw_full_sync_bytes_per_step": 1069312,
+    "bandwidth_reduction_x": 48,
+    "history_sample": [
+      {
+        "step": 0,
+        "meanReward": -1.3938207282349697,
+        "bestReward": -1.3817795608068684
+      },
+      {
+        "step": 19,
+        "meanReward": -1.2505185229664433,
+        "bestReward": -1.2291750821279792
+      },
+      {
+        "step": 39,
+        "meanReward": -1.0529960467580952,
+        "bestReward": -1.0338382608936973
+      },
+      {
+        "step": 59,
+        "meanReward": -0.8468645135939651,
+        "bestReward": -0.8265561710743635
+      },
+      {
+        "step": 79,
+        "meanReward": -0.6378474487204941,
+        "bestReward": -0.6219455137297586
+      },
+      {
+        "step": 99,
+        "meanReward": -0.46628363128389766,
+        "bestReward": -0.44887169487846307
+      },
+      {
+        "step": 119,
+        "meanReward": -0.32962583494512415,
+        "bestReward": -0.31638135485365904
+      }
+    ]
+  },
+  "scaling": [
+    {
+      "workers": 1,
+      "steps": 24,
+      "evals": 1536,
+      "wall_ms": 8137,
+      "evals_per_sec": 188.8,
+      "wire_bytes_total": 133643,
+      "speedup_vs_1": 1
+    },
+    {
+      "workers": 4,
+      "steps": 24,
+      "evals": 1536,
+      "wall_ms": 4113,
+      "evals_per_sec": 373.5,
+      "wire_bytes_total": 338637,
+      "speedup_vs_1": 1.98
+    },
+    {
+      "workers": 8,
+      "steps": 24,
+      "evals": 1536,
+      "wall_ms": 3250,
+      "evals_per_sec": 472.6,
+      "wire_bytes_total": 535872,
+      "speedup_vs_1": 2.5
+    }
+  ],
+  "verdict": "PASS"
+}
