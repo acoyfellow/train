@@ -1,0 +1,8 @@
+{
+  "name": "cf-edge-train · customer0",
+  "short_name": "edge-train",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141416",
+  "theme_color": "#141416"
+}

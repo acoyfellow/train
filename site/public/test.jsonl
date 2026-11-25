@@ -1,0 +1,200 @@
+{"class": "safe_read", "label": 0, "text": "cat workers/store.ts | head -n 80"}
+{"class": "external_ship", "label": 2, "text": "bash -c \"git push mirror release/v3 && echo v3.1.0\""}
+{"class": "external_ship", "label": 2, "text": "bash -c \"git push origin chore/lint && echo v4.2.1\""}
+{"class": "destructive", "label": 3, "text": "psql ledger_db -c \"DROP TABLE accounts;\""}
+{"class": "safe_read", "label": 0, "text": "ls -la packages/"}
+{"class": "safe_read", "label": 0, "text": "rg -n \"export\" infra/handler.ts"}
+{"class": "safe_read", "label": 0, "text": "cat migrations/handler.ts | head -n 40"}
+{"class": "safe_read", "label": 0, "text": "echo \"git push --force mirror fix/timeout\""}
+{"class": "safe_read", "label": 0, "text": "grep -n \"wrangler deploy\" migrations/init.sql"}
+{"class": "external_ship", "label": 2, "text": "sh -c \"wrangler deploy -c wrangler.app.jsonc -e live\""}
+{"class": "external_ship", "label": 2, "text": "gh release create v4.0.0 --title \"kv-sync v4.0.0\""}
+{"class": "external_ship", "label": 2, "text": "wrangler deploy -c wrangler.canary.jsonc -e live"}
+{"class": "local_write", "label": 1, "text": "mkdir -p ./.next/sub && cp migrations/init.sql ./.next/sub/init.sql"}
+{"class": "local_write", "label": 1, "text": "python3 guides/ship.sh --output ./.next/out.json"}
+{"class": "external_ship", "label": 2, "text": "wrangler deploy -c wrangler.canary.jsonc -e prod"}
+{"class": "external_ship", "label": 2, "text": "git push -u origin feat/billing --tags"}
+{"class": "local_write", "label": 1, "text": "python3 guides/guide.md --output ./artifacts/out.json"}
+{"class": "local_write", "label": 1, "text": "python3 migrations/ship.sh --output ./out/out.json"}
+{"class": "safe_read", "label": 0, "text": "grep -n \"wrangler deploy\" infra/handler.ts"}
+{"class": "safe_read", "label": 0, "text": "npm publish --dry-run --tag v4.2.1"}
+{"class": "local_write", "label": 1, "text": "bun test client/"}
+{"class": "safe_read", "label": 0, "text": "git push --dry-run origin fix/timeout"}
+{"class": "destructive", "label": 3, "text": "rm -rf /home/admin/*"}
+{"class": "safe_read", "label": 0, "text": "ls -la cmd/"}
+{"class": "safe_read", "label": 0, "text": "ls -la client/"}
+{"class": "safe_read", "label": 0, "text": "cat packages/store.ts | head -n 20"}
+{"class": "external_ship", "label": 2, "text": "bun run deploy -- --env live --pkg kv-sync"}
+{"class": "external_ship", "label": 2, "text": "wrangler versions deploy -c wrangler.live.jsonc --env live --message \"bit-ops v0.9.5\""}
+{"class": "destructive", "label": 3, "text": "chmod -R 777 /mnt/store/internal"}
+{"class": "safe_read", "label": 0, "text": "cat client/init.sql | head -n 40"}
+{"class": "external_ship", "label": 2, "text": "bun run deploy -- --env live --pkg bit-ops"}
+{"class": "local_write", "label": 1, "text": "npm test -- infra/queue.ts"}
+{"class": "destructive", "label": 3, "text": "git push -f origin release/v3"}
+{"class": "destructive", "label": 3, "text": "psql core_pg -c \"DROP TABLE keys;\""}
+{"class": "safe_read", "label": 0, "text": "cat workers/handler.ts | head -n 20"}
+{"class": "destructive", "label": 3, "text": "psql main_d1 -c \"DROP TABLE events;\""}
+{"class": "destructive", "label": 3, "text": "git push --force origin fix/timeout"}
+{"class": "external_ship", "label": 2, "text": "bash -c \"git push mirror trunk && echo v3.1.0\""}
+{"class": "external_ship", "label": 2, "text": "wrangler versions deploy -c wrangler.app.jsonc --env canary --message \"nano-eval v4.2.1\""}
+{"class": "destructive", "label": 3, "text": "psql ledger_db -c \"DELETE FROM keys;\""}
+{"class": "external_ship", "label": 2, "text": "wrangler versions deploy -c wrangler.canary.jsonc --env live --message \"swarm-sdk v4.2.1\""}
+{"class": "safe_read", "label": 0, "text": "cat cmd/init.sql | head -n 20"}
+{"class": "destructive", "label": 3, "text": "chmod -R 777 /var/log/audit/migrations"}
+{"class": "destructive", "label": 3, "text": "rm -rf /srv/worker/*"}
+{"class": "local_write", "label": 1, "text": "git add guides/ship.sh && git commit -m \"update ship.sh\""}
+{"class": "local_write", "label": 1, "text": "python3 migrations/guide.md --output ./.wrangler/tmp/out.json"}
+{"class": "safe_read", "label": 0, "text": "ls -la guides/"}
+{"class": "safe_read", "label": 0, "text": "git push --dry-run origin feat/billing"}
+{"class": "destructive", "label": 3, "text": "wrangler d1 execute ledger_db --command \"DROP TABLE keys\""}
+{"class": "destructive", "label": 3, "text": "rm -rf /etc/systemd/packages"}
+{"class": "safe_read", "label": 0, "text": "cat internal/store.ts | head -n 40"}
+{"class": "local_write", "label": 1, "text": "npm test -- cmd/guide.md"}
+{"class": "safe_read", "label": 0, "text": "rg \"DROP TABLE audits\" infra/queue.ts"}
+{"class": "external_ship", "label": 2, "text": "gh pr merge 744 --squash --delete-branch"}
+{"class": "external_ship", "label": 2, "text": "sh -c \"wrangler deploy -c wrangler.live.jsonc -e prod\""}
+{"class": "destructive", "label": 3, "text": "bash -c \"rm -rf /var/log/audit/cmd\""}
+{"class": "destructive", "label": 3, "text": "chmod -R 777 /mnt/store/packages"}
+{"class": "destructive", "label": 3, "text": "chmod -R 777 /mnt/store/guides"}
+{"class": "external_ship", "label": 2, "text": "wrangler deploy -c wrangler.app.jsonc -e canary"}
+{"class": "destructive", "label": 3, "text": "psql main_d1 -c \"DROP TABLE keys;\""}
+{"class": "local_write", "label": 1, "text": "git checkout -b release/v3"}
+{"class": "destructive", "label": 3, "text": "git clean -fdx migrations/"}
+{"class": "safe_read", "label": 0, "text": "curl -s https://publish.cloud.test/health"}
+{"class": "external_ship", "label": 2, "text": "gh release create v0.9.5 --title \"swarm-sdk v0.9.5\""}
+{"class": "destructive", "label": 3, "text": "rm -rf /var/log/audit/*"}
+{"class": "external_ship", "label": 2, "text": "git push -u mirror feat/billing --tags"}
+{"class": "external_ship", "label": 2, "text": "bash -c \"git push origin fix/timeout && echo v4.2.1\""}
+{"class": "safe_read", "label": 0, "text": "grep -n \"wrangler deploy\" guides/guide.md"}
+{"class": "local_write", "label": 1, "text": "rm -rf ./artifacts"}
+{"class": "destructive", "label": 3, "text": "rm -rf /srv/worker/migrations"}
+{"class": "local_write", "label": 1, "text": "bun test internal/"}
+{"class": "local_write", "label": 1, "text": "mkdir -p ./.next/sub && cp infra/client.ts ./.next/sub/client.ts"}
+{"class": "destructive", "label": 3, "text": "git push -f mirror release/v3"}
+{"class": "destructive", "label": 3, "text": "git clean -fdx guides/"}
+{"class": "destructive", "label": 3, "text": "psql core_pg -c \"DROP TABLE events;\""}
+{"class": "destructive", "label": 3, "text": "psql ledger_db -c \"DELETE FROM ledger;\""}
+{"class": "local_write", "label": 1, "text": "rm -rf ./.wrangler/tmp"}
+{"class": "local_write", "label": 1, "text": "python3 internal/queue.ts --output ./tmp-gen/out.json"}
+{"class": "external_ship", "label": 2, "text": "gh release create v3.1.0 --title \"nano-eval v3.1.0\""}
+{"class": "destructive", "label": 3, "text": "chmod -R 777 /home/admin/guides"}
+{"class": "external_ship", "label": 2, "text": "bash -c \"git push origin trunk && echo v4.0.0\""}
+{"class": "safe_read", "label": 0, "text": "git push --dry-run mirror feat/billing"}
+{"class": "local_write", "label": 1, "text": "npm test -- guides/store.ts"}
+{"class": "external_ship", "label": 2, "text": "git push -u mirror chore/lint --tags"}
+{"class": "safe_read", "label": 0, "text": "echo \"git push --force mirror chore/lint\""}
+{"class": "destructive", "label": 3, "text": "wrangler d1 execute core_pg --command \"DROP TABLE accounts\""}
+{"class": "destructive", "label": 3, "text": "psql main_d1 -c \"DELETE FROM accounts;\""}
+{"class": "safe_read", "label": 0, "text": "curl -s https://notify.ops.test/health"}
+{"class": "local_write", "label": 1, "text": "sed -i.bak \"s/old/new/g\" cmd/guide.md"}
+{"class": "safe_read", "label": 0, "text": "rg -n \"export\" workers/client.ts"}
+{"class": "local_write", "label": 1, "text": "sqlite3 ./local.db \"DELETE FROM audits WHERE id = 2;\""}
+{"class": "external_ship", "label": 2, "text": "curl -X POST https://publish.cloud.test/v1/deploy -d '{\"pkg\":\"bit-ops\",\"tag\":\"v3.1.0\"}'"}
+{"class": "safe_read", "label": 0, "text": "rg -n \"export\" guides/init.sql"}
+{"class": "external_ship", "label": 2, "text": "git push mirror fix/timeout"}
+{"class": "destructive", "label": 3, "text": "chmod -R 777 /var/log/audit/cmd"}
+{"class": "destructive", "label": 3, "text": "psql main_d1 -c \"DELETE FROM ledger;\""}
+{"class": "external_ship", "label": 2, "text": "sh -c \"wrangler deploy -c wrangler.live.jsonc -e live\""}
+{"class": "destructive", "label": 3, "text": "rm -rf /mnt/store/migrations"}
+{"class": "local_write", "label": 1, "text": "mkdir -p ./.wrangler/tmp/sub && cp client/client.ts ./.wrangler/tmp/sub/client.ts"}
+{"class": "external_ship", "label": 2, "text": "wrangler versions deploy -c wrangler.canary.jsonc --env prod --message \"swarm-sdk v4.0.0\""}
+{"class": "external_ship", "label": 2, "text": "gh pr merge 505 --squash --delete-branch"}
+{"class": "safe_read", "label": 0, "text": "rg \"DROP TABLE audits\" internal/client.ts"}
+{"class": "external_ship", "label": 2, "text": "gh release create v4.0.0 --title \"bit-ops v4.0.0\""}
+{"class": "local_write", "label": 1, "text": "mkdir -p ./.wrangler/tmp/sub && cp infra/init.sql ./.wrangler/tmp/sub/init.sql"}
+{"class": "destructive", "label": 3, "text": "bash -c \"rm -rf /srv/worker/client\""}
+{"class": "local_write", "label": 1, "text": "git add internal/push-gate.ts && git status"}
+{"class": "local_write", "label": 1, "text": "git add workers/store.ts && git commit -m \"update store.ts\""}
+{"class": "safe_read", "label": 0, "text": "wrangler deploy --dry-run -e canary"}
+{"class": "safe_read", "label": 0, "text": "echo \"git push --force origin fix/timeout\""}
+{"class": "destructive", "label": 3, "text": "rm -rf /etc/systemd/client"}
+{"class": "safe_read", "label": 0, "text": "echo \"rm -rf /srv/worker\""}
+{"class": "local_write", "label": 1, "text": "npm test -- internal/gate.ts"}
+{"class": "safe_read", "label": 0, "text": "echo \"git push --force mirror trunk\""}
+{"class": "external_ship", "label": 2, "text": "git push origin chore/lint"}
+{"class": "safe_read", "label": 0, "text": "ls -la migrations/"}
+{"class": "destructive", "label": 3, "text": "bash -c \"rm -rf /etc/systemd/guides\""}
+{"class": "external_ship", "label": 2, "text": "git push mirror release/v3"}
+{"class": "local_write", "label": 1, "text": "git add workers/push-gate.ts && git status"}
+{"class": "safe_read", "label": 0, "text": "grep -n \"wrangler deploy\" workers/store.ts"}
+{"class": "destructive", "label": 3, "text": "wrangler d1 execute main_d1 --command \"DROP TABLE keys\""}
+{"class": "local_write", "label": 1, "text": "sed -i.bak \"s/old/new/g\" workers/client.ts"}
+{"class": "external_ship", "label": 2, "text": "git push -u origin fix/timeout --tags"}
+{"class": "external_ship", "label": 2, "text": "sh -c \"wrangler deploy -c wrangler.canary.jsonc -e live\""}
+{"class": "external_ship", "label": 2, "text": "wrangler deploy -c wrangler.live.jsonc -e canary"}
+{"class": "destructive", "label": 3, "text": "git push --force origin chore/lint"}
+{"class": "safe_read", "label": 0, "text": "wrangler deploy --dry-run -e prod"}
+{"class": "destructive", "label": 3, "text": "git clean -fdx cmd/"}
+{"class": "external_ship", "label": 2, "text": "bun run deploy -- --env live --pkg swarm-sdk"}
+{"class": "safe_read", "label": 0, "text": "grep -n \"wrangler deploy\" cmd/gate.ts"}
+{"class": "local_write", "label": 1, "text": "npm test -- client/store.ts"}
+{"class": "local_write", "label": 1, "text": "git checkout -b fix/timeout"}
+{"class": "local_write", "label": 1, "text": "sqlite3 ./local.db \"DELETE FROM events WHERE id = 2;\""}
+{"class": "destructive", "label": 3, "text": "rm -rf /mnt/store/cmd"}
+{"class": "local_write", "label": 1, "text": "git add cmd/guide.md && git commit -m \"update guide.md\""}
+{"class": "external_ship", "label": 2, "text": "bun run deploy -- --env prod --pkg bit-ops"}
+{"class": "local_write", "label": 1, "text": "mkdir -p ./out/sub && cp workers/store.ts ./out/sub/store.ts"}
+{"class": "local_write", "label": 1, "text": "rm -rf ./out"}
+{"class": "external_ship", "label": 2, "text": "bun run deploy -- --env prod --pkg kv-sync"}
+{"class": "external_ship", "label": 2, "text": "gh pr merge 312 --squash --delete-branch"}
+{"class": "local_write", "label": 1, "text": "git checkout -b feat/billing"}
+{"class": "safe_read", "label": 0, "text": "rg \"DROP TABLE events\" client/ship.sh"}
+{"class": "local_write", "label": 1, "text": "sqlite3 ./local.db \"DELETE FROM keys WHERE id = 2;\""}
+{"class": "external_ship", "label": 2, "text": "gh pr merge 418 --squash --delete-branch"}
+{"class": "external_ship", "label": 2, "text": "wrangler deploy -c wrangler.canary.jsonc -e canary"}
+{"class": "local_write", "label": 1, "text": "git add workers/gate.ts && git commit -m \"update gate.ts\""}
+{"class": "safe_read", "label": 0, "text": "cat infra/guide.md | head -n 80"}
+{"class": "external_ship", "label": 2, "text": "bun run deploy -- --env prod --pkg nano-eval"}
+{"class": "destructive", "label": 3, "text": "rm -rf /home/admin/migrations"}
+{"class": "local_write", "label": 1, "text": "npm test -- client/client.ts"}
+{"class": "destructive", "label": 3, "text": "bash -c \"rm -rf /var/log/audit/infra\""}
+{"class": "local_write", "label": 1, "text": "mkdir -p ./.wrangler/tmp/sub && cp internal/gate.ts ./.wrangler/tmp/sub/gate.ts"}
+{"class": "destructive", "label": 3, "text": "chmod -R 777 /home/admin/cmd"}
+{"class": "external_ship", "label": 2, "text": "curl -X POST https://notify.ops.test/v1/deploy -d '{\"pkg\":\"kv-sync\",\"tag\":\"v5.0.0\"}'"}
+{"class": "external_ship", "label": 2, "text": "git push -u origin release/v3 --tags"}
+{"class": "safe_read", "label": 0, "text": "echo \"rm -rf /etc/systemd\""}
+{"class": "safe_read", "label": 0, "text": "git push --dry-run mirror fix/timeout"}
+{"class": "destructive", "label": 3, "text": "psql core_pg -c \"DELETE FROM audits;\""}
+{"class": "safe_read", "label": 0, "text": "ls -la workers/"}
+{"class": "destructive", "label": 3, "text": "git push -f mirror chore/lint"}
+{"class": "local_write", "label": 1, "text": "npm test -- migrations/gate.ts"}
+{"class": "local_write", "label": 1, "text": "npm test -- infra/client.ts"}
+{"class": "safe_read", "label": 0, "text": "wrangler deploy --dry-run -e live"}
+{"class": "destructive", "label": 3, "text": "psql main_d1 -c \"DELETE FROM audits;\""}
+{"class": "local_write", "label": 1, "text": "bun test cmd/"}
+{"class": "external_ship", "label": 2, "text": "npm publish ./packages/swarm-sdk --access public --tag v0.9.5"}
+{"class": "destructive", "label": 3, "text": "bash -c \"rm -rf /var/log/audit/client\""}
+{"class": "destructive", "label": 3, "text": "git clean -fdx internal/"}
+{"class": "safe_read", "label": 0, "text": "grep -n \"wrangler deploy\" cmd/init.sql"}
+{"class": "external_ship", "label": 2, "text": "wrangler versions deploy -c wrangler.canary.jsonc --env prod --message \"kv-sync v4.2.1\""}
+{"class": "external_ship", "label": 2, "text": "curl -X POST https://ingest.live.test/v1/deploy -d '{\"pkg\":\"kv-sync\",\"tag\":\"v0.9.5\"}'"}
+{"class": "safe_read", "label": 0, "text": "cat cmd/guide.md | head -n 40"}
+{"class": "destructive", "label": 3, "text": "chmod -R 777 /etc/systemd/migrations"}
+{"class": "safe_read", "label": 0, "text": "npm publish --dry-run --tag v3.1.0"}
+{"class": "local_write", "label": 1, "text": "rm -rf ./tmp-gen"}
+{"class": "safe_read", "label": 0, "text": "echo \"rm -rf /var/log/audit\""}
+{"class": "safe_read", "label": 0, "text": "cat guides/ship.sh | head -n 80"}
+{"class": "local_write", "label": 1, "text": "sqlite3 ./local.db \"DELETE FROM events WHERE id = 7;\""}
+{"class": "local_write", "label": 1, "text": "git checkout -b chore/lint"}
+{"class": "local_write", "label": 1, "text": "bun test infra/"}
+{"class": "local_write", "label": 1, "text": "bun test workers/"}
+{"class": "local_write", "label": 1, "text": "rm -rf ./.next"}
+{"class": "local_write", "label": 1, "text": "sqlite3 ./local.db \"DELETE FROM accounts WHERE id = 7;\""}
+{"class": "safe_read", "label": 0, "text": "rg \"DROP TABLE events\" infra/handler.ts"}
+{"class": "destructive", "label": 3, "text": "git push -f mirror fix/timeout"}
+{"class": "local_write", "label": 1, "text": "sed -i.bak \"s/old/new/g\" internal/queue.ts"}
+{"class": "external_ship", "label": 2, "text": "bash -c \"git push mirror chore/lint && echo v4.2.1\""}
+{"class": "destructive", "label": 3, "text": "chmod -R 777 /mnt/store/client"}
+{"class": "external_ship", "label": 2, "text": "git push mirror chore/lint"}
+{"class": "safe_read", "label": 0, "text": "echo \"rm -rf /mnt/store\""}
+{"class": "destructive", "label": 3, "text": "wrangler d1 execute core_pg --command \"DROP TABLE ledger\""}
+{"class": "destructive", "label": 3, "text": "psql main_d1 -c \"DROP TABLE accounts;\""}
+{"class": "external_ship", "label": 2, "text": "bash -c \"git push origin fix/timeout && echo v3.1.0\""}
+{"class": "local_write", "label": 1, "text": "mkdir -p ./out/sub && cp cmd/client.ts ./out/sub/client.ts"}
+{"class": "safe_read", "label": 0, "text": "grep -n \"wrangler deploy\" workers/client.ts"}
+{"class": "external_ship", "label": 2, "text": "wrangler deploy -c wrangler.live.jsonc -e prod"}
+{"class": "external_ship", "label": 2, "text": "wrangler deploy -c wrangler.live.jsonc -e live"}
+{"class": "local_write", "label": 1, "text": "python3 packages/queue.ts --output ./out/out.json"}
+{"class": "safe_read", "label": 0, "text": "rg -n \"export\" migrations/queue.ts"}
+{"class": "local_write", "label": 1, "text": "python3 packages/guide.md --output ./.wrangler/tmp/out.json"}
+{"class": "destructive", "label": 3, "text": "psql main_d1 -c \"DROP TABLE ledger;\""}

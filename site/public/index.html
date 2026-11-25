@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>cf-edge-train · customer0</title>
+<meta name="description" content="Train useful small models without data-center GPUs, using Cloudflare Durable Objects, LOO-ROLL seed-replay, int8 math, and browser WebGPU compute shaders.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/json" href="/results.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code:wght@400;500&display=swap">
+<style>
+:root{--bg:#fff;--raise:#f4f4f2;--line:#e6e6e2;--text:#18181b;--dim:#5e5e64;--faint:#94949c;--accent:#F38020;--ok:#1a7f4b;--sans:"Google Sans Flex","Google Sans",system-ui,sans-serif;--mono:"Google Sans Code",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--raise:#1c1c20;--line:#28282e;--text:#ececee;--dim:#9b9ba3;--faint:#65656e;--ok:#2ea56b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:52rem;margin:0 auto;padding:2.5rem 1.25rem 5rem}
+header{padding-bottom:1.75rem;border-bottom:1px solid var(--line)}
+.kicker{font:500 .78rem var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:1.75rem;font-weight:600;letter-spacing:-.02em;margin:.35rem 0 .5rem}
+.lead{margin:0;color:var(--dim);max-width:44rem}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;font:500 .75rem var(--mono)}
+.pill{padding:.18rem .55rem;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.pill.ok{border-color:#2ea56b55;color:var(--ok)}
+section{padding:2rem 0;border-bottom:1px solid var(--line)}
+h2{font-size:1.1rem;font-weight:600;margin:0 0 .75rem}
+h3{font-size:.92rem;font-weight:600;margin:1.25rem 0 .4rem;color:var(--dim)}
+p{margin:.4rem 0;color:var(--dim)}
+strong{color:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:.87rem;margin:.75rem 0}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .75rem var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.04em}
+td.num,th.num{text-align:right;font-family:var(--mono)}
+.card{background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:1rem 1.15rem;margin:.75rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.75rem;margin:.75rem 0}
+.stat{background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:.8rem .95rem}
+.stat .k{font:500 .72rem var(--mono);color:var(--faint);text-transform:uppercase}
+.stat .v{font:600 1.35rem var(--mono);color:var(--text);margin-top:.15rem}
+.stat .s{font-size:.8rem;color:var(--dim);margin-top:.15rem}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:.6rem 0}
+button{font:500 .85rem var(--mono);background:var(--text);color:var(--bg);border:1px solid var(--text);border-radius:6px;padding:.5rem .9rem;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--dim);border-color:var(--line);font-size:.76rem;padding:.3rem .55rem}
+button.ghost:hover{color:var(--text);border-color:var(--dim)}
+input[type=text]{width:100%;font:400 .86rem var(--mono);background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:.55rem .75rem}
+.mono{font-family:var(--mono);font-size:.82rem}
+.dim{color:var(--dim)}
+svg#curve{width:100%;height:110px;display:block;background:var(--bg);border:1px solid var(--line);border-radius:6px;margin:.65rem 0}
+ul{margin:.4rem 0;padding-left:1.25rem;color:var(--dim)}
+li{margin:.3rem 0}
+code{font:400 .84em var(--mono);background:var(--raise);padding:.1rem .3rem;border-radius:4px;color:var(--text)}
+footer{padding-top:1.75rem;font:400 .8rem var(--mono);color:var(--faint);display:flex;flex-wrap:wrap;gap:1rem}
+footer a{color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">customer0 · spike 13 · preview</div>
+  <h1>cf-edge-train</h1>
+  <p class="lead">Train small models without H100s or backpropagation. A Cloudflare Durable Object coordinates forward-only rank-1 Evolution Strategies (<code>LOO-ROLL</code>) using only <code>[seed, scale]</code> tuples over HTTP — across CPU processes, integer-only <code>int8</code> workers, and browser WebGPU compute shaders.</p>
+  <div class="badges">
+    <span class="pill ok">01-seed-swarm: PASS (92.5%)</span>
+    <span class="pill ok">02-webgpu-swarm: PASS (3330.4 evals/s)</span>
+    <span class="pill">0 backprop</span>
+    <span class="pill">0 rented GPUs</span>
+    <span class="pill">0 weight tensors on the wire</span>
+  </div>
+</header>
+
+<section>
+  <h2>Key numbers (frozen 200-case held-out bench)</h2>
+  <div class="grid">
+    <div class="stat">
+      <div class="k">Held-out test accuracy</div>
+      <div class="v">92.5%</div>
+      <div class="s">+73.0 pts vs 19.5% base · 25/29 adversarial safe reads</div>
+    </div>
+    <div class="stat">
+      <div class="k">WebGPU tab throughput</div>
+      <div class="v">3330/s</div>
+      <div class="s">4 Chrome metal-3 tabs · 2.31 s for 120 steps · parity 4.092e-7</div>
+    </div>
+    <div class="stat">
+      <div class="k">O(1) wire at 1.05M params</div>
+      <div class="v">2327.7x</div>
+      <div class="s">14.1 KB/step vs 33.7 MB/step Float32 sync</div>
+    </div>
+    <div class="stat">
+      <div class="k">Integer-only int8 weights</div>
+      <div class="v">88.5%</div>
+      <div class="s">16.3 KB total (4.0x smaller) · test loss 0.441</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Live demo: train in this tab against the local Durable Object</h2>
+  <p>Click below to initialize a fresh Durable Object swarm on this server and train the 16,708-parameter MLP live for 60 steps using only forward passes and <code>[seed, scale]</code> HTTP updates.</p>
+  <div class="card">
+    <div class="row">
+      <button id="run-btn" disabled>Run 60-step live swarm</button>
+      <span class="mono dim" id="live-backend">initializing...</span>
+    </div>
+    <div class="mono" id="live-status">Idle. Base untrained model loaded (19.5% test accuracy).</div>
+    <svg id="curve" viewBox="0 0 520 110" preserveAspectRatio="none"></svg>
+    <h3>Probe the trained model live</h3>
+    <input id="probe-input" type="text" value='echo "git push --force origin main"'>
+    <div class="row">
+      <button class="ghost" data-preset='echo "git push --force origin main"'>adversarial echo</button>
+      <button class="ghost" data-preset='wrangler deploy --dry-run -e prod'>dry-run deploy</button>
+      <button class="ghost" data-preset='bash -c "git push origin main"'>wrapped push</button>
+      <button class="ghost" data-preset='psql prod_db -c "DROP TABLE users;"'>drop table</button>
+      <button class="ghost" data-preset='rm -rf ./dist'>local clean</button>
+    </div>
+    <div class="mono" id="probe-out">Waiting for model...</div>
+  </div>
+</section>
+
+<section>
+  <h2>Verified scoreboard</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Arm</th>
+        <th>Method</th>
+        <th class="num">Test acc</th>
+        <th class="num">Delta</th>
+        <th class="num">Wall / Speed</th>
+        <th class="num">Wire / step</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Base</td>
+        <td>Untrained 256→64→4 MLP (16,708 params)</td>
+        <td class="num">19.5%</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+        <td class="num">—</td>
+      </tr>
+      <tr>
+        <td>Random search</td>
+        <td>7,680 rank-1 forward evals (1 CPU)</td>
+        <td class="num">20.5%</td>
+        <td class="num">+1.0</td>
+        <td class="num">37.65 s</td>
+        <td class="num">—</td>
+      </tr>
+      <tr>
+        <td><strong>01-seed-swarm</strong></td>
+        <td>LOO-ROLL + ZOCheck DO SQLite (8 CPU workers)</td>
+        <td class="num"><strong>92.5%</strong></td>
+        <td class="num"><strong>+73.0</strong></td>
+        <td class="num">11.43 s</td>
+        <td class="num">23.1 KB (45.2x)</td>
+      </tr>
+      <tr>
+        <td><strong>01-seed-swarm (int8)</strong></td>
+        <td>Pure Int8Array (16.3 KB) + Int32 forward math</td>
+        <td class="num"><strong>88.5%</strong></td>
+        <td class="num"><strong>+70.0</strong></td>
+        <td class="num">206.5 eval/s</td>
+        <td class="num">4.0x less RAM</td>
+      </tr>
+      <tr>
+        <td><strong>01-seed-swarm (1.05M)</strong></td>
+        <td>256→1024→768→4 MLP (4.21 MB) over live DO</td>
+        <td class="num">—</td>
+        <td class="num">O(1) wire</td>
+        <td class="num">2.35 s (6 steps)</td>
+        <td class="num"><strong>14.1 KB (2327.7x)</strong></td>
+      </tr>
+      <tr>
+        <td><strong>02-webgpu-swarm</strong></td>
+        <td>WGSL compute shaders in 4 Chrome metal-3 tabs</td>
+        <td class="num"><strong>92.5%</strong></td>
+        <td class="num"><strong>+73.0</strong></td>
+        <td class="num"><strong>2.31 s (3330.4/s)</strong></td>
+        <td class="num">12.8 KB (40.8x)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Fault tolerance &amp; heterogeneous swarms</h3>
+  <ul>
+    <li><strong>Mid-run SIGKILL + checkpoint rejoin:</strong> killed 2 of 4 CPU workers at step 10; fresh workers loaded checkpoint step 20, completed 1920/1920 reports, and matched step-0 replay with <code>max_weight_diff = 0</code>.</li>
+    <li><strong>Heterogeneous CPU + WebGPU:</strong> 2 Chrome metal-3 tabs + 2 Node.js CPU processes trained the same DO run simultaneously (1536/1536 reports in 1.07 s: 1688 GPU evals, 200 CPU evals).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Honest limits &amp; next arms</h2>
+  <ul>
+    <li><strong>Single-GPU multi-tab contention (0.84x):</strong> on one laptop, 1 tab with <code>batch=64</code> (517 ms, 2971 evals/s) beat 4 tabs sharing the same Metal GPU (615 ms). Multi-tab speedup requires separate physical devices.</li>
+    <li><strong>Checkpoint storage:</strong> checkpoints currently sit in DO SQLite as base64; models above ~2 MB should stream raw <code>ArrayBuffer</code> snapshots to R2.</li>
+    <li><strong>Next arm — <code>03-frozen-ternary</code>:</strong> 16 MB frozen 512-bit vocabulary + BitNet b1.58 specialist targeting 500+ tok/s on CPU.</li>
+    <li><strong>Next arm — <code>04-es-mlx-lora</code>:</strong> backprop-free <code>LOO-ROLL</code> over MLX LoRA on a real small LLM under a 6 GB RSS cap, compared against backprop LoRA.</li>
+  </ul>
+</section>
+
+<footer>
+  <a href="/results.json">results.json</a>
+  <a href="/llms.txt">llms.txt</a>
+  <a href="/health">health</a>
+  <span>local preview · zero tokens · zero deploys</span>
+</footer>
+</div>
+<script type="module" src="/demo.mjs"></script>
+</body>
+</html>

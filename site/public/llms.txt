@@ -1,0 +1,19 @@
+# cf-edge-train
+
+> Train useful small models without data-center GPUs, using Cloudflare Durable Objects, LOO-ROLL rank-1 Evolution Strategies, int8 integer math, and browser WebGPU compute shaders.
+
+## Verified results (frozen 400 train / 200 held-out test bench)
+
+- Base untrained 256->64->4 MLP (16,708 params): 19.5% test accuracy
+- Random search (7,680 forward evals): 20.5% test accuracy
+- 01-seed-swarm (Float32, live DO + 8 CPU workers, 120 steps): 92.5% (+73.0 pts), 11.43 s, 23.1 KB/step (45.2x reduction), adversarial safe_read 25/29
+- 01-seed-swarm fault tolerance: 2/4 workers SIGKILLed at step 10, rejoin loaded checkpoint step 20, max_weight_diff=0
+- 01-seed-swarm int8 (egg.c-style, 16.3 KB pure Int8Array): 88.5% (+70.0 pts), test loss 0.440662
+- 01-seed-swarm 1.05M-param O(1) wire proof: 14.1 KB/step vs 33.7 MB/step naive sync (2327.7x reduction)
+- 02-webgpu-swarm (4 headless Chrome metal-3 WGSL tabs + live DO): 92.5% (+73.0 pts), 2.31 s (3330.4 evals/s), WGSL-vs-CPU parity 4.092e-7, heterogeneous 2 GPU tabs + 2 CPU nodes PASS
+
+## Machine endpoints
+
+- /results.json
+- /llms.txt
+- /health

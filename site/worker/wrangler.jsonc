@@ -1,0 +1,24 @@
+{
+  "name": "cf-edge-train-site",
+  "main": "index.mjs",
+  "compatibility_date": "2026-04-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": "../public",
+    "binding": "ASSETS"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SWARM",
+        "class_name": "SwarmCoordinator"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["SwarmCoordinator"]
+    }
+  ]
+}
