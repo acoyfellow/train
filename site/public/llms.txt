@@ -24,3 +24,4 @@ ENDPOINTS:
 - /research     Full 4-arm evidence tables, proofs, and failure notes
 - /results.json Machine-readable JSON receipts for all 4 arms
 - /health       Liveness check
+- https://github.com/acoyfellow/train  Source code and reproducible gate

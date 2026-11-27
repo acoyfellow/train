@@ -38,6 +38,8 @@ const pct = (v) => `${(v * 100).toFixed(1)}%`;
 const kb = (v) => `${(v / 1024).toFixed(1)} KB`;
 const sec = (ms) => `${(ms / 1000).toFixed(2)} s`;
 
+const REPO_URL = ['https:', '', 'github.com', 'acoyfellow', 'train'].join('/');
+
 const FONTS =
   'https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code:wght@400;500&display=swap';
 
@@ -225,6 +227,7 @@ const indexHtml = `<!doctype html>
   <a href="/research">Research &amp; Evidence</a>
   <a href="/llms.txt">llms.txt (for agents)</a>
   <a href="/results.json">results.json</a>
+  <a href="${REPO_URL}">github</a>
   <a href="/health">health</a>
 </footer>
 </div>
@@ -379,6 +382,7 @@ const researchHtml = `<!doctype html>
   <a href="/">← Back to overview &amp; live demo</a>
   <a href="/llms.txt">llms.txt</a>
   <a href="/results.json">results.json</a>
+  <a href="${REPO_URL}">github</a>
 </footer>
 </div>
 </body>
@@ -411,6 +415,7 @@ ENDPOINTS:
 - /research     Full 4-arm evidence tables, proofs, and failure notes
 - /results.json Machine-readable JSON receipts for all 4 arms
 - /health       Liveness check
+- ${REPO_URL}  Source code and reproducible gate
 `;
 
 const manifest = {
