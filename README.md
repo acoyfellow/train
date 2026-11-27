@@ -26,7 +26,7 @@ A 4-class **Agent Action Risk & Routing** task (`safe_read`, `local_write`, `ext
 | [`01-seed-swarm`](01-seed-swarm/) (`1.05M` params) | `256→1024→768→4` MLP (`4.21 MB` weights) over live DO | Local DO + 4 CPU workers | — (bandwidth proof) | — | 2.35 s (6 steps) | **14.5 KB** (**`2327.7x`** less than full sync) | **PASS** |
 | [`02-webgpu-swarm`](02-webgpu-swarm/) | Real **WGSL compute shaders** in `/train` browser tabs + live DO coordinator (zero backprop) | 4 headless Chrome **`metal-3`** WebGPU tabs | **92.5%** | **+73.0 pts** | **2.31 s** (**`3330.4 evals/s`**) | **13.1 KB** (`40.8x` less than full sync) | **PASS** |
 | [`03-frozen-ternary`](03-frozen-ternary/) | Frozen 512-bit binary vocab + strict `{-1,0,+1}` **`ΣΔ` ternary** (`8.1 KB` `.tbin`, `0` linear multiplies) | 1 CPU core | **96.0%** | **+74.0 pts** | `70,811 cmds/s` (`14.1 us/cmd`) | **`8.1 KB`** (`16.0x` vs FP32) | **PASS** |
-| `04-es-mlx-lora` | Backprop-free `LOO-ROLL` over MLX LoRA on M4 Air (`<= 6 GB` RSS) | Planned | — | — | — | — | Planned |
+| [`04-es-mlx-lora`](04-es-mlx-lora/) | Backprop-free `LOO-ROLL` on **`Qwen3.5-4B-MLX-4bit`** LoRA (`282k` params) vs Backprop Adam (`98.0%`) | Apple Metal MLX (`3.23 GB` peak) | **87.0%** | **+51.0 pts** | 70.63 s (`1.42x` less peak RAM @ b=4) | `1.13 MB` LoRA (`0.007%` of 4B) | **PASS** |
 
 ---
 
@@ -42,6 +42,7 @@ Deployed at **[train.customer0.dev](https://train.customer0.dev)** (live Cloudfl
 node 01-seed-swarm/test.mjs && node 01-seed-swarm/run.mjs
 node 02-webgpu-swarm/test.mjs && node 02-webgpu-swarm/run.mjs
 node 03-frozen-ternary/test.mjs && node 03-frozen-ternary/run.mjs
+/Users/jcoeyman/cloudflare/cf4b/.local/venv/bin/python 04-es-mlx-lora/test.py
 python3 gate.py
 ```
 

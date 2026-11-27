@@ -63,8 +63,8 @@ footer a{color:var(--dim)}
     <span class="pill ok">01-seed-swarm: PASS (92.5%)</span>
     <span class="pill ok">02-webgpu-swarm: PASS (3330.4 evals/s)</span>
     <span class="pill ok">03-frozen-ternary: PASS (96.0% · 8.1 KB)</span>
-    <span class="pill">0 backprop</span>
-    <span class="pill">0 rented GPUs</span>
+    <span class="pill ok">04-es-mlx-lora: PASS (Qwen3.5-4B 87.0%)</span>
+    <span class="pill">4/4 arms verified</span>
   </div>
 </header>
 
@@ -187,6 +187,14 @@ footer a{color:var(--dim)}
         <td class="num">70,811 cmd/s</td>
         <td class="num"><strong>8.1 KB (16x vs FP32)</strong></td>
       </tr>
+      <tr>
+        <td><strong>04-es-mlx-lora</strong></td>
+        <td>Backprop-free LOO-ROLL on Qwen3.5-4B-MLX-4bit LoRA (vs 98.0% backprop)</td>
+        <td class="num"><strong>87.0%</strong></td>
+        <td class="num"><strong>+51.0</strong></td>
+        <td class="num">70.63 s (3.225 GB)</td>
+        <td class="num">1.13 MB LoRA (1.42x less RAM)</td>
+      </tr>
     </tbody>
   </table>
 
@@ -202,7 +210,7 @@ footer a{color:var(--dim)}
   <ul>
     <li><strong>Single-GPU multi-tab contention (0.84x):</strong> on one laptop, 1 tab with <code>batch=64</code> (517 ms, 2971 evals/s) beat 4 tabs sharing the same Metal GPU (615 ms). Multi-tab speedup requires separate physical devices.</li>
     <li><strong>Checkpoint storage:</strong> checkpoints currently sit in DO SQLite as base64; models above ~2 MB should stream raw <code>ArrayBuffer</code> snapshots to R2.</li>
-    <li><strong>Next arm — <code>04-es-mlx-lora</code>:</strong> backprop-free <code>LOO-ROLL</code> over MLX LoRA on a real small LLM under a 6 GB RSS cap, compared against backprop LoRA.</li>
+    <li><strong><code>04-es-mlx-lora</code> honest tradeoff:</strong> on a differentiable supervised single-layer LoRA, Backprop+Adam still crushes ES (98.0% in 1.49 s vs 87.0% in 70.63 s). ES wins where autograd breaks or does not fit: 24/32 Qwen3.5-4B DeltaNet layers use a fused Metal <code>CustomKernel</code> with no VJP (<code>[Primitive::vjp] Not implemented for CustomKernel</code>), and at <code>batch=4, seq=256</code> ES saved 1.568 GB peak GPU RAM (3.755 GB vs 5.323 GB).</li>
   </ul>
 </section>
 

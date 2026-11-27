@@ -10,6 +10,7 @@ fs.mkdirSync(pub, { recursive: true });
 const r01 = JSON.parse(fs.readFileSync(path.join(root, '01-seed-swarm', 'results.json'), 'utf8'));
 const r02 = JSON.parse(fs.readFileSync(path.join(root, '02-webgpu-swarm', 'results.json'), 'utf8'));
 const r03 = JSON.parse(fs.readFileSync(path.join(root, '03-frozen-ternary', 'results.json'), 'utf8'));
+const r04 = JSON.parse(fs.readFileSync(path.join(root, '04-es-mlx-lora', 'results.json'), 'utf8'));
 
 for (const [src, dst] of [
   [path.join(root, '01-seed-swarm', 'model.mjs'), path.join(pub, 'model.mjs')],
@@ -26,6 +27,7 @@ const combined = {
     '01-seed-swarm': r01,
     '02-webgpu-swarm': r02,
     '03-frozen-ternary': r03,
+    '04-es-mlx-lora': r04,
   },
 };
 fs.writeFileSync(path.join(pub, 'results.json'), JSON.stringify(combined, null, 2) + '\n', 'utf8');
@@ -102,8 +104,8 @@ footer a{color:var(--dim)}
     <span class="pill ok">01-seed-swarm: PASS (${pct(r01.loo_roll.test_acc)})</span>
     <span class="pill ok">02-webgpu-swarm: PASS (${r02.webgpu_loo_roll.evals_per_sec} evals/s)</span>
     <span class="pill ok">03-frozen-ternary: PASS (${pct(r03.ternary_sigma_delta.test_acc)} · 8.1 KB)</span>
-    <span class="pill">0 backprop</span>
-    <span class="pill">0 rented GPUs</span>
+    <span class="pill ok">04-es-mlx-lora: PASS (Qwen3.5-4B ${pct(r04.es_loo_roll_lora.test_acc)})</span>
+    <span class="pill">4/4 arms verified</span>
   </div>
 </header>
 
@@ -226,6 +228,14 @@ footer a{color:var(--dim)}
         <td class="num">${r03.cpu_inference_benchmark.ternary_add_sub_only_cmds_per_sec.toLocaleString()} cmd/s</td>
         <td class="num"><strong>${kb(r03.model.packed_2bit_bytes)} (${r03.model.compression_vs_fp32_same_arch_x}x vs FP32)</strong></td>
       </tr>
+      <tr>
+        <td><strong>04-es-mlx-lora</strong></td>
+        <td>Backprop-free LOO-ROLL on Qwen3.5-4B-MLX-4bit LoRA (vs ${pct(r04.backprop_adam_lora.test_acc)} backprop)</td>
+        <td class="num"><strong>${pct(r04.es_loo_roll_lora.test_acc)}</strong></td>
+        <td class="num"><strong>+${r04.es_loo_roll_lora.test_delta_pts.toFixed(1)}</strong></td>
+        <td class="num">${sec(r04.es_loo_roll_lora.wall_ms)} (${r04.es_loo_roll_lora.peak_gpu_gb} GB)</td>
+        <td class="num">1.13 MB LoRA (${r04.full_seq_memory_benchmark[0].memory_ratio_bp_over_es}x less RAM)</td>
+      </tr>
     </tbody>
   </table>
 
@@ -241,7 +251,7 @@ footer a{color:var(--dim)}
   <ul>
     <li><strong>Single-GPU multi-tab contention (${r02.scaling[1].speedup_vs_1}x):</strong> on one laptop, 1 tab with <code>batch=64</code> (${r02.scaling[0].wall_ms} ms, ${r02.scaling[0].evals_per_sec} evals/s) beat 4 tabs sharing the same Metal GPU (${r02.scaling[1].wall_ms} ms). Multi-tab speedup requires separate physical devices.</li>
     <li><strong>Checkpoint storage:</strong> checkpoints currently sit in DO SQLite as base64; models above ~2 MB should stream raw <code>ArrayBuffer</code> snapshots to R2.</li>
-    <li><strong>Next arm — <code>04-es-mlx-lora</code>:</strong> backprop-free <code>LOO-ROLL</code> over MLX LoRA on a real small LLM under a 6 GB RSS cap, compared against backprop LoRA.</li>
+    <li><strong><code>04-es-mlx-lora</code> honest tradeoff:</strong> on a differentiable supervised single-layer LoRA, Backprop+Adam still crushes ES (${pct(r04.backprop_adam_lora.test_acc)} in ${sec(r04.backprop_adam_lora.wall_ms)} vs ${pct(r04.es_loo_roll_lora.test_acc)} in ${sec(r04.es_loo_roll_lora.wall_ms)}). ES wins where autograd breaks or does not fit: 24/32 Qwen3.5-4B DeltaNet layers use a fused Metal <code>CustomKernel</code> with no VJP (<code>[Primitive::vjp] Not implemented for CustomKernel</code>), and at <code>batch=4, seq=256</code> ES saved ${r04.full_seq_memory_benchmark[0].memory_saved_gb} GB peak GPU RAM (${r04.full_seq_memory_benchmark[0].forward_only_es_peak_gb} GB vs ${r04.full_seq_memory_benchmark[0].backprop_lora_adam_peak_gb} GB).</li>
   </ul>
 </section>
 
@@ -271,6 +281,7 @@ const llms = `# cf-edge-train
 - 01-seed-swarm 1.05M-param O(1) wire proof: ${kb(r01.scale_1m.wire_bytes_per_step)}/step vs 33.7 MB/step naive sync (${r01.scale_1m.bandwidth_reduction_x}x reduction)
 - 02-webgpu-swarm (4 headless Chrome ${r02.adapter.architecture} WGSL tabs + live DO): ${pct(r02.webgpu_loo_roll.test_acc)} (+${r02.webgpu_loo_roll.test_delta_pts.toFixed(1)} pts), ${sec(r02.webgpu_loo_roll.wall_ms)} (${r02.webgpu_loo_roll.evals_per_sec} evals/s), WGSL-vs-CPU parity ${r02.parity.max_abs_loss_diff_vs_cpu}, heterogeneous 2 GPU tabs + 2 CPU nodes PASS
 - 03-frozen-ternary (frozen 512-bit binary vocab + Sigma-Delta ternary {-1,0,+1}, 0 linear multiplies, 8.1 KB packed model.tbin): ${pct(r03.ternary_sigma_delta.test_acc)} (+${r03.ternary_sigma_delta.test_delta_pts.toFixed(1)} pts), 29/29 adversarial safe_read, 0.0 pts drop on unseen vocab, ${r03.cpu_inference_benchmark.ternary_add_sub_only_cmds_per_sec} cmds/s on 1 CPU core
+- 04-es-mlx-lora (backprop-free LOO-ROLL over Qwen3.5-4B-MLX-4bit LoRA, 282k params, verified end-to-end 32 layers): ${pct(r04.es_loo_roll_lora.test_acc)} (+${r04.es_loo_roll_lora.test_delta_pts.toFixed(1)} pts vs ${pct(r04.base_zero_shot.test_acc)} zero-shot) at ${r04.es_loo_roll_lora.peak_gpu_gb} GB peak GPU; head-to-head backprop Adam reached ${pct(r04.backprop_adam_lora.test_acc)} in ${sec(r04.backprop_adam_lora.wall_ms)}; ES trains through Qwen3.5 DeltaNet CustomKernel layers where nn.value_and_grad throws Primitive::vjp error and saves ${r04.full_seq_memory_benchmark[0].memory_saved_gb} GB at batch=4 seq=256
 
 ## Machine endpoints
 

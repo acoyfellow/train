@@ -182,13 +182,55 @@ def check_arm_03():
                 raise AssertionError(f"{doc_rel} missing 03 figure {tok}")
 
 
+def check_arm_04():
+    res_path = os.path.join(ROOT, "04-es-mlx-lora", "results.json")
+    adapter_path = os.path.join(ROOT, "04-es-mlx-lora", "adapter_es.npz")
+    if not os.path.exists(res_path):
+        raise AssertionError("missing 04-es-mlx-lora/results.json")
+    if not os.path.exists(adapter_path):
+        raise AssertionError("missing 04-es-mlx-lora/adapter_es.npz")
+    mlx_py = "/Users/jcoeyman/cloudflare/cf4b/.local/venv/bin/python"
+    if os.path.exists(mlx_py):
+        proc = subprocess.run(
+            [mlx_py, os.path.join(ROOT, "04-es-mlx-lora", "test.py")],
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode != 0:
+            raise AssertionError(f"04 test.py failed:\n{proc.stdout}\n{proc.stderr}")
+    res = json.load(open(res_path, encoding="utf-8"))
+    verdict = res.get("verdict")
+    if verdict not in ("PASS", "KILL"):
+        raise AssertionError(f"04 invalid verdict: {verdict}")
+    es = res["es_loo_roll_lora"]
+    bp = res["backprop_adam_lora"]
+    if verdict == "PASS":
+        if es["test_acc"] < res["base_zero_shot"]["test_acc"] + 0.30:
+            raise AssertionError("04 ES accuracy gate failed")
+        if es["peak_gpu_gb"] > 6.0:
+            raise AssertionError("04 ES peak GPU exceeded 6 GB cap")
+        if es["cached_vs_full32_loss_diff"] >= 0.02:
+            raise AssertionError("04 cached vs full 32-layer loss diff too high")
+    tokens = [
+        f"{es['test_acc'] * 100:.1f}%",
+        f"+{es['test_delta_pts']:.1f}",
+        f"{bp['test_acc'] * 100:.1f}%",
+    ]
+    for doc_rel in ["README.md", os.path.join("04-es-mlx-lora", "README.md")]:
+        text = open(os.path.join(ROOT, doc_rel), encoding="utf-8").read()
+        for tok in tokens:
+            if tok not in text:
+                raise AssertionError(f"{doc_rel} missing 04 figure {tok}")
+
+
 def main():
     check_bench()
     check_arm_01()
     check_arm_02()
     check_arm_03()
+    check_arm_04()
     print(
-        "GATE PASS: bench.lock verified, 01-seed-swarm, 02-webgpu-swarm, and 03-frozen-ternary all verified and READMEs match."
+        "GATE PASS: bench.lock verified, all 4 arms (01-seed-swarm, 02-webgpu-swarm, 03-frozen-ternary, 04-es-mlx-lora) verified and READMEs match."
     )
 
 

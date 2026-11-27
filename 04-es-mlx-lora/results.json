@@ -1,0 +1,178 @@
+{
+  "experiment": "04-es-mlx-lora",
+  "recorded_at": "2026-11-26T19:36:26.281160+00:00",
+  "base_model": "Qwen3.5-4B-MLX-4bit (32 layers, 4B params, Apple Metal MLX)",
+  "lora_target": "layers[31].mlp.{gate_proj, up_proj, down_proj} (rank=8)",
+  "lora_param_count": 282624,
+  "base_zero_shot": {
+    "test_loss": 1.332694,
+    "test_acc": 0.36,
+    "test_per_class": {
+      "safe_read": 0.3,
+      "local_write": 0.9,
+      "external_ship": 0.0,
+      "destructive": 0.24
+    },
+    "test_adversarial_safe_read": {
+      "correct": 4,
+      "total": 29,
+      "accuracy": 0.1379
+    }
+  },
+  "es_loo_roll_lora": {
+    "steps": 240,
+    "population_size": 64,
+    "total_evals": 15360,
+    "wall_ms": 70631,
+    "peak_gpu_gb": 3.225,
+    "train_loss": 0.411668,
+    "train_acc": 0.92,
+    "test_loss": 0.533924,
+    "test_acc": 0.87,
+    "test_delta_pts": 51.0,
+    "test_per_class": {
+      "safe_read": 0.66,
+      "local_write": 0.88,
+      "external_ship": 1.0,
+      "destructive": 0.94
+    },
+    "test_adversarial_safe_read": {
+      "correct": 15,
+      "total": 29,
+      "accuracy": 0.5172
+    },
+    "cached_vs_full32_loss_diff": 0.001864,
+    "history": [
+      {
+        "step": 0,
+        "mean_reward": -1.323734
+      },
+      {
+        "step": 19,
+        "mean_reward": -1.207715
+      },
+      {
+        "step": 39,
+        "mean_reward": -1.090921
+      },
+      {
+        "step": 59,
+        "mean_reward": -0.973107
+      },
+      {
+        "step": 79,
+        "mean_reward": -0.848918
+      },
+      {
+        "step": 99,
+        "mean_reward": -0.764812
+      },
+      {
+        "step": 119,
+        "mean_reward": -0.702666
+      },
+      {
+        "step": 139,
+        "mean_reward": -0.640902
+      },
+      {
+        "step": 159,
+        "mean_reward": -0.590683
+      },
+      {
+        "step": 179,
+        "mean_reward": -0.54815
+      },
+      {
+        "step": 199,
+        "mean_reward": -0.491109
+      },
+      {
+        "step": 219,
+        "mean_reward": -0.457961
+      },
+      {
+        "step": 239,
+        "mean_reward": -0.438375
+      }
+    ]
+  },
+  "backprop_adam_lora": {
+    "steps": 80,
+    "wall_ms": 1490,
+    "peak_gpu_gb": 2.614,
+    "train_loss": 0.005143,
+    "train_acc": 1.0,
+    "test_loss": 0.05989,
+    "test_acc": 0.98,
+    "test_delta_pts": 62.0,
+    "test_per_class": {
+      "safe_read": 1.0,
+      "local_write": 0.96,
+      "external_ship": 1.0,
+      "destructive": 0.96
+    },
+    "test_adversarial_safe_read": {
+      "correct": 29,
+      "total": 29,
+      "accuracy": 1.0
+    },
+    "history": [
+      {
+        "step": 0,
+        "loss": 1.323673
+      },
+      {
+        "step": 19,
+        "loss": 1.401713
+      },
+      {
+        "step": 39,
+        "loss": 0.356917
+      },
+      {
+        "step": 59,
+        "loss": 0.043095
+      },
+      {
+        "step": 79,
+        "loss": 0.005517
+      }
+    ]
+  },
+  "custom_kernel_vjp_finding": {
+    "lora_layer": 29,
+    "downstream_layer_30_is_linear_deltanet": true,
+    "forward_only_es_succeeds": true,
+    "backprop_value_and_grad_error": "ValueError: [Primitive::vjp] Not implemented for CustomKernel."
+  },
+  "full_seq_memory_benchmark": [
+    {
+      "batch_size": 4,
+      "seq_len": 256,
+      "vocab_size": 248320,
+      "forward_only_es_peak_gb": 3.755,
+      "backprop_lora_adam_peak_gb": 5.323,
+      "memory_saved_gb": 1.568,
+      "memory_ratio_bp_over_es": 1.42,
+      "es_step_ms": 239,
+      "backprop_step_ms": 860,
+      "es_fits_6gb_cap": true,
+      "backprop_fits_6gb_cap": true
+    },
+    {
+      "batch_size": 8,
+      "seq_len": 256,
+      "vocab_size": 248320,
+      "forward_only_es_peak_gb": 7.465,
+      "backprop_lora_adam_peak_gb": 7.092,
+      "memory_saved_gb": -0.373,
+      "memory_ratio_bp_over_es": 0.95,
+      "es_step_ms": 599963,
+      "backprop_step_ms": 2109,
+      "es_fits_6gb_cap": false,
+      "backprop_fits_6gb_cap": false
+    }
+  ],
+  "verdict": "PASS"
+}
