@@ -30,6 +30,6 @@ Attaches `rank=8` LoRA adapters (`282,624` trainable params, `0.007%` of the 4B 
 ## Run it
 
 ```bash
-/Users/jcoeyman/cloudflare/cf4b/.local/venv/bin/python 04-es-mlx-lora/test.py
-/Users/jcoeyman/cloudflare/cf4b/.local/venv/bin/python 04-es-mlx-lora/run.py
+MLX_MODEL_PATH=mlx-community/Qwen3.5-4B-MLX-4bit python3 04-es-mlx-lora/test.py
+MLX_MODEL_PATH=mlx-community/Qwen3.5-4B-MLX-4bit python3 04-es-mlx-lora/run.py
 ```

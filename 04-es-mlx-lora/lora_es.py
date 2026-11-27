@@ -1,10 +1,11 @@
 import math
+import os
 import time
 import mlx.core as mx
 import mlx.nn as nn
 from mlx_lm.models.base import create_attention_mask, create_ssm_mask
 
-MODEL_PATH = "/Users/jcoeyman/cloudflare/cf4b/.local/models/B1_qwen35_4b"
+MODEL_PATH = os.environ.get("MLX_MODEL_PATH", "mlx-community/Qwen3.5-4B-MLX-4bit")
 CLASS_LETTERS = ["A", "B", "C", "D"]
 CLASS_NAMES = ["safe_read", "local_write", "external_ship", "destructive"]
 

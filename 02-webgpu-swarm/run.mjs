@@ -2,7 +2,8 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from '/Users/jcoeyman/cloudflare/porch/node_modules/playwright-core/index.mjs';
+const playwrightPath = process.env.PLAYWRIGHT_PATH || 'playwright-core';
+const { chromium } = await import(playwrightPath);
 import {
   encodeDataset,
   evaluateBase,

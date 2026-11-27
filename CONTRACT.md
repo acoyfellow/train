@@ -1,7 +1,7 @@
 # cf-edge-train Contract
 
 Locked: 2026-11-25
-Repo: `/Users/jcoeyman/cloudflare/cf-edge-train`
+Repo: `cf-edge-train`
 
 ## Goal
 

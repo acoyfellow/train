@@ -42,7 +42,7 @@ Deployed at **[train.customer0.dev](https://train.customer0.dev)** (live Cloudfl
 node 01-seed-swarm/test.mjs && node 01-seed-swarm/run.mjs
 node 02-webgpu-swarm/test.mjs && node 02-webgpu-swarm/run.mjs
 node 03-frozen-ternary/test.mjs && node 03-frozen-ternary/run.mjs
-/Users/jcoeyman/cloudflare/cf4b/.local/venv/bin/python 04-es-mlx-lora/test.py
+MLX_MODEL_PATH=mlx-community/Qwen3.5-4B-MLX-4bit python3 04-es-mlx-lora/test.py
 python3 gate.py
 ```
 

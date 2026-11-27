@@ -189,8 +189,8 @@ def check_arm_04():
         raise AssertionError("missing 04-es-mlx-lora/results.json")
     if not os.path.exists(adapter_path):
         raise AssertionError("missing 04-es-mlx-lora/adapter_es.npz")
-    mlx_py = "/Users/jcoeyman/cloudflare/cf4b/.local/venv/bin/python"
-    if os.path.exists(mlx_py):
+    mlx_py = os.environ.get("MLX_PYTHON", "")
+    if mlx_py and os.path.exists(mlx_py):
         proc = subprocess.run(
             [mlx_py, os.path.join(ROOT, "04-es-mlx-lora", "test.py")],
             capture_output=True,
