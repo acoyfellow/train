@@ -1,21 +1,26 @@
-# cf-edge-train
+# train.customer0.dev
 
-> Train useful small models without data-center GPUs, using Cloudflare Durable Objects, LOO-ROLL rank-1 Evolution Strategies, int8 integer math, and browser WebGPU compute shaders.
+WHAT: Train small specialist AI models without renting GPUs, using CPUs, browser WebGPU tabs, and one Cloudflare Durable Object.
+HOW: Workers start from one seed, evaluate tiny seed-generated weight nudges, and send only scalar scores to the Durable Object (~6 KB/step). No weight tensors cross the wire. No backpropagation.
 
-## Verified results (frozen 400 train / 200 held-out test bench)
+FOR_YOU:
+- Replace slow/costly LLM API calls for narrow tasks (routing, safety gates, triage) with an 8.1 KB model running in 14 us on CPU.
+- Pool idle browser tabs or laptops to train without installing a GPU cluster.
+- Train through non-differentiable rewards (pass/fail tests) or custom GPU kernels where autograd crashes.
 
-- Base untrained 256->64->4 MLP (16,708 params): 19.5% test accuracy
-- Random search (7,680 forward evals): 20.5% test accuracy
-- 01-seed-swarm (Float32, live DO + 8 CPU workers, 120 steps): 92.5% (+73.0 pts), 11.43 s, 23.1 KB/step (45.2x reduction), adversarial safe_read 25/29
-- 01-seed-swarm fault tolerance: 2/4 workers SIGKILLed at step 10, rejoin loaded checkpoint step 20, max_weight_diff=0
-- 01-seed-swarm int8 (egg.c-style, 16.3 KB pure Int8Array): 88.5% (+70.0 pts), test loss 0.440662
-- 01-seed-swarm 1.05M-param O(1) wire proof: 14.1 KB/step vs 33.7 MB/step naive sync (2327.7x reduction)
-- 02-webgpu-swarm (4 headless Chrome metal-3 WGSL tabs + live DO): 92.5% (+73.0 pts), 2.31 s (3330.4 evals/s), WGSL-vs-CPU parity 4.092e-7, heterogeneous 2 GPU tabs + 2 CPU nodes PASS
-- 03-frozen-ternary (frozen 512-bit binary vocab + Sigma-Delta ternary {-1,0,+1}, 0 linear multiplies, 8.1 KB packed model.tbin): 96.0% (+74.0 pts), 29/29 adversarial safe_read, 0.0 pts drop on unseen vocab, 70811 cmds/s on 1 CPU core
-- 04-es-mlx-lora (backprop-free LOO-ROLL over Qwen3.5-4B-MLX-4bit LoRA, 282k params, verified end-to-end 32 layers): 87.0% (+51.0 pts vs 36.0% zero-shot) at 3.225 GB peak GPU; head-to-head backprop Adam reached 98.0% in 1.49 s; ES trains through Qwen3.5 DeltaNet CustomKernel layers where nn.value_and_grad throws Primitive::vjp error and saves 1.568 GB at batch=4 seq=256
+PROVED (frozen 400 train / 200 held-out test command-safety benchmark):
+- 01-seed-swarm (YES): 92.5% test acc (+73.0 pts) on 8 CPU workers + 1 DO; 2327.7x less wire traffic at 1.05M params; SIGKILL rejoin exact match (max_diff=0); pure int8 16.3 KB reached 88.5%.
+- 02-webgpu-swarm (YES): 92.5% in 2.31 s across 4 Chrome metal-3 WGSL tabs (3330.4 evals/s, parity 4.1e-7); mixed CPU+WebGPU tabs train together.
+- 03-frozen-ternary (YES): 96.0% test acc (+74.0 pts, beat Float32) in 8.1 KB packed 2-bit {-1,0,+1}, 29/29 adversarial traps, 0 linear multiplies, 0.0 drop on unseen vocabulary.
+- 04-es-mlx-lora (PARTIAL): Real Qwen3.5-4B-MLX-4bit LoRA climbed 36.0% -> 87.0% (+51.0 pts) under 3.23 GB RAM; trains through Qwen3.5 DeltaNet CustomKernel where nn.value_and_grad throws Primitive::vjp error; saves 1.57 GB at batch=4 seq=256.
 
-## Machine endpoints
+DO_NOT_USE_WHEN:
+- Standard backprop already works and fits in GPU RAM (on Qwen3.5-4B layer-31 LoRA, backprop Adam beat ES: 98.0% in 1.49 s vs 87.0% in 70.63 s).
+- You need a general chatbot instead of a small specialist.
+- You expect multiple browser tabs on one laptop to multiply speed (shared GPU = 0.84x; needs separate devices).
 
-- /results.json
-- /llms.txt
-- /health
+ENDPOINTS:
+- /             Plain-English overview + live 1-click browser trainer against a real Durable Object
+- /research     Full 4-arm evidence tables, proofs, and failure notes
+- /results.json Machine-readable JSON receipts for all 4 arms
+- /health       Liveness check
