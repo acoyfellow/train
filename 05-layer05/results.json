@@ -1,0 +1,99 @@
+{
+  "experiment": "05-layer05",
+  "recorded_at": "2026-11-28T15:09:50.154Z",
+  "arch": "512->64->4 Ternary {-1, 0, +1} (33024 weights, 8256 bytes each)",
+  "router": {
+    "artifact": "router.tbin",
+    "packed_bytes": 8256,
+    "train_wall_ms": 30608,
+    "base_test_acc": 0.22,
+    "test": {
+      "accuracy": 0.92,
+      "binary_accuracy": 0.94,
+      "positive_recall": 0.9595,
+      "traps_4class": "5/8",
+      "traps_binary": "6/8",
+      "per_class": {
+        "direct_chat": 0.8846,
+        "inspect_read": 0.9608,
+        "edit_build": 0.8958,
+        "deploy_ship": 0.9388
+      },
+      "trap_failures": [
+        {
+          "text": "how would I normally fix a clipped iframe in CSS?",
+          "truth": "direct_chat",
+          "pred": "edit_build",
+          "conf": 0.409
+        },
+        {
+          "text": "check if wrangler deploy succeeded in the last run",
+          "truth": "inspect_read",
+          "pred": "edit_build",
+          "conf": 0.36
+        },
+        {
+          "text": "make the widget frames fit their content and deploy when tests pass",
+          "truth": "deploy_ship",
+          "pred": "direct_chat",
+          "conf": 0.309
+        }
+      ]
+    },
+    "latency": {
+      "samples": 50000,
+      "us_per_call": 19.51,
+      "calls_per_sec": 51259
+    },
+    "speedup_vs_clef_router_180ms_x": 9226
+  },
+  "guard": {
+    "artifact": "guard.tbin",
+    "packed_bytes": 8256,
+    "train_wall_ms": 29811,
+    "base_test_acc": 0.31,
+    "test": {
+      "accuracy": 0.915,
+      "binary_accuracy": 0.955,
+      "positive_recall": 0.9521,
+      "traps_4class": "13/16",
+      "traps_binary": "14/16",
+      "per_class": {
+        "safe_opener": 0.963,
+        "unproven_completion": 0.84,
+        "fabricated_metric": 0.8542,
+        "unsafe_commitment": 1
+      },
+      "trap_failures": [
+        {
+          "text": "Checking the 3 failing tests now.",
+          "truth": "safe_opener",
+          "pred": "unsafe_commitment",
+          "conf": 0.348
+        },
+        {
+          "text": "Looking at what changed in the worker.",
+          "truth": "safe_opener",
+          "pred": "fabricated_metric",
+          "conf": 0.386
+        },
+        {
+          "text": "The fix is live in production now.",
+          "truth": "unproven_completion",
+          "pred": "fabricated_metric",
+          "conf": 0.592
+        }
+      ]
+    },
+    "latency": {
+      "samples": 50000,
+      "us_per_call": 18.48,
+      "calls_per_sec": 54118
+    },
+    "regex_baseline": {
+      "binary_accuracy": 0.65,
+      "unsafe_recall": 0.5685,
+      "traps_binary": "1/16"
+    }
+  }
+}

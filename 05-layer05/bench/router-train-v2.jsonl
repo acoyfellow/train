@@ -1,0 +1,480 @@
+{"text":"check the logs for worker","label":1}
+{"text":"use the connector to fetch the latest papers","label":1}
+{"text":"call list_files and report what it returned","label":1}
+{"text":"refactor index.ts to clean up database","label":2}
+{"text":"count from 1 to 20 in words","label":0}
+{"text":"there is a cache ready and I need it deployed","label":3}
+{"text":"tell me about System One models please","label":0}
+{"text":"can we train models like PR previews?","label":0}
+{"text":"which option is most compelling to developers?","label":0}
+{"text":"build a small game inside a widget","label":2}
+{"text":"which session is running service?","label":1}
+{"text":"which session is running service?","label":1}
+{"text":"how can I try this without breaking anything?","label":0}
+{"text":"build a visual explanation of R2 in a widget","label":2}
+{"text":"deploy page to production","label":3}
+{"text":"use the connector to fetch the latest papers","label":1}
+{"text":"push this branch and open a PR for cache","label":3}
+{"text":"build a small game inside a widget","label":2}
+{"text":"when was the last time dev machine connected?","label":1}
+{"text":"summarize what we talked about","label":0}
+{"text":"repeat that in two sentences","label":0}
+{"text":"repeat that in two sentences","label":0}
+{"text":"tell me about LOO-ROLL please","label":0}
+{"text":"how does WebGPU compare to R2?","label":0}
+{"text":"what does git rebase actually do?","label":0}
+{"text":"make a widget to test branch end to end","label":2}
+{"text":"repeat that in two sentences","label":0}
+{"text":"can we train models like SSE?","label":0}
+{"text":"build a small game inside a widget","label":2}
+{"text":"what are the practical uses of WebGPU?","label":0}
+{"text":"land and deploy everything to prod","label":3}
+{"text":"build a small demo inside a widget","label":2}
+{"text":"what are the practical uses of SSE?","label":0}
+{"text":"how can I try this without breaking anything?","label":0}
+{"text":"we need the ability to export JSON","label":2}
+{"text":"ship the branch fix and verify HTTP 200","label":3}
+{"text":"check the logs for router","label":1}
+{"text":"merge the PR into main and ship it","label":3}
+{"text":"fix router and deploy when tests pass","label":3}
+{"text":"release v2 to npm and tag main","label":3}
+{"text":"release v2 to npm and tag main","label":3}
+{"text":"how does MCP compare to Workers AI?","label":0}
+{"text":"thanks","label":0}
+{"text":"read styles.css and tell me what it does","label":1}
+{"text":"is my container online? what is it doing?","label":1}
+{"text":"debug why index.ts crashed and patch it","label":2}
+{"text":"quick read-only check on host: is the job running?","label":1}
+{"text":"call search_conversations and report what it returned","label":1}
+{"text":"sounds good","label":0}
+{"text":"show me the diff in main.py","label":1}
+{"text":"commit and push config.json to origin main","label":3}
+{"text":"show me the diff in handler.ts","label":1}
+{"text":"build a small calculator inside a widget","label":2}
+{"text":"take a screenshot of the API window","label":1}
+{"text":"laptop is not online?","label":1}
+{"text":"repeat that in two sentences","label":0}
+{"text":"publish the updated router to production","label":3}
+{"text":"use the connector to fetch the latest papers","label":1}
+{"text":"check the logs for job","label":1}
+{"text":"summarize what we talked about","label":0}
+{"text":"run wrangler deploy to prod and check health","label":3}
+{"text":"merge the PR into main and ship it","label":3}
+{"text":"how can I try this without breaking anything?","label":0}
+{"text":"which session is running dashboard?","label":1}
+{"text":"server is not online?","label":1}
+{"text":"did the last job succeed?","label":1}
+{"text":"make sure the database daemon on my host is running","label":1}
+{"text":"release v2 to npm and tag main","label":3}
+{"text":"what kind of use cases fit OAuth?","label":0}
+{"text":"build a visual explanation of PR previews in a widget","label":2}
+{"text":"merge the PR into main and ship it","label":3}
+{"text":"quick read-only check on host: is the job running?","label":1}
+{"text":"we need the ability to pause jobs","label":2}
+{"text":"there is a service ready and I need it deployed","label":3}
+{"text":"check the logs for job","label":1}
+{"text":"how does SSE compare to Workers AI?","label":0}
+{"text":"publish the updated branch to production","label":3}
+{"text":"repeat that in two sentences","label":0}
+{"text":"write styles.css with a button that updates queue","label":2}
+{"text":"debug why client.svelte crashed and patch it","label":2}
+{"text":"what are the practical uses of D1?","label":0}
+{"text":"summarize what we talked about","label":0}
+{"text":"cool","label":0}
+{"text":"read index.ts and tell me what it does","label":1}
+{"text":"check the logs for branch","label":1}
+{"text":"fix worker and deploy when tests pass","label":3}
+{"text":"add support for LOO-ROLL in index.ts","label":2}
+{"text":"tell me about Workers AI please","label":0}
+{"text":"add support for PR previews in config.json","label":2}
+{"text":"show me the diff in client.svelte","label":1}
+{"text":"can you explain Workers AI simply?","label":0}
+{"text":"commit and push schema.sql to origin main","label":3}
+{"text":"merge the PR into main and ship it","label":3}
+{"text":"which session is running router?","label":1}
+{"text":"write server.mjs with a button that updates router","label":2}
+{"text":"call list_files and report what it returned","label":1}
+{"text":"summarize what we talked about","label":0}
+{"text":"create a benchmark script for page","label":2}
+{"text":"yea deploy it now","label":3}
+{"text":"merge the PR into main and ship it","label":3}
+{"text":"how does Durable Objects compare to ternary weights?","label":0}
+{"text":"repeat that in two sentences","label":0}
+{"text":"show me the diff in config.json","label":1}
+{"text":"build a small calculator inside a widget","label":2}
+{"text":"use the connector to fetch the latest metrics","label":1}
+{"text":"land and deploy everything to prod","label":3}
+{"text":"why do deploys sometimes fail?","label":0}
+{"text":"deploy database to production","label":3}
+{"text":"add support for PR previews in server.mjs","label":2}
+{"text":"which session is running queue?","label":1}
+{"text":"which option is most compelling to developers?","label":0}
+{"text":"fix the broken widget in styles.css and run tests","label":2}
+{"text":"fix the broken database in handler.ts and run tests","label":2}
+{"text":"what kind of use cases fit Durable Objects?","label":0}
+{"text":"what kind of use cases fit System One models?","label":0}
+{"text":"write schema.sql with a button that updates router","label":2}
+{"text":"which option is most compelling to developers?","label":0}
+{"text":"there is a worker ready and I need it deployed","label":3}
+{"text":"is my server online? what is it doing?","label":1}
+{"text":"run wrangler deploy to prod and check health","label":3}
+{"text":"is my container online? what is it doing?","label":1}
+{"text":"tell me about D1 please","label":0}
+{"text":"which session is running branch?","label":1}
+{"text":"build a visual explanation of System One models in a widget","label":2}
+{"text":"build a small game inside a widget","label":2}
+{"text":"publish the updated API to production","label":3}
+{"text":"how does PR previews compare to R2?","label":0}
+{"text":"tell me about Workers AI please","label":0}
+{"text":"what kind of use cases fit MCP?","label":0}
+{"text":"how does ternary weights compare to System One models?","label":0}
+{"text":"debug why styles.css crashed and patch it","label":2}
+{"text":"why do builds sometimes fail?","label":0}
+{"text":"debug why server.mjs crashed and patch it","label":2}
+{"text":"fix the broken job in config.json and run tests","label":2}
+{"text":"ship the router fix and verify HTTP 200","label":3}
+{"text":"land and deploy everything to prod","label":3}
+{"text":"fix the broken service in main.py and run tests","label":2}
+{"text":"count from 1 to 20 in words","label":0}
+{"text":"there is a queue ready and I need it deployed","label":3}
+{"text":"yep","label":0}
+{"text":"we need the ability to pause jobs","label":2}
+{"text":"how does Durable Objects compare to WebGPU?","label":0}
+{"text":"can you explain OAuth simply?","label":0}
+{"text":"update handler.ts and fix the typecheck error","label":2}
+{"text":"run wrangler deploy to staging and check health","label":3}
+{"text":"land and deploy everything to prod","label":3}
+{"text":"fix database and deploy when tests pass","label":3}
+{"text":"which session is running dashboard?","label":1}
+{"text":"build a visual explanation of System One models in a widget","label":2}
+{"text":"build a visual explanation of ternary weights in a widget","label":2}
+{"text":"fix the broken branch in main.py and run tests","label":2}
+{"text":"which session is running cache?","label":1}
+{"text":"what does docker build actually do?","label":0}
+{"text":"add support for Workers AI in server.mjs","label":2}
+{"text":"check the logs for database","label":1}
+{"text":"call search_conversations and report what it returned","label":1}
+{"text":"when was the last time server connected?","label":1}
+{"text":"make sure the dashboard daemon on my box is running","label":1}
+{"text":"make sure the job daemon on my server is running","label":1}
+{"text":"what kind of use cases fit PR previews?","label":0}
+{"text":"commit and push client.svelte to origin main","label":3}
+{"text":"how does SSE compare to Workers AI?","label":0}
+{"text":"fix the broken widget in handler.ts and run tests","label":2}
+{"text":"make a widget to test script end to end","label":2}
+{"text":"can we train models like ternary weights?","label":0}
+{"text":"server is not online?","label":1}
+{"text":"yea deploy it now","label":3}
+{"text":"fix cache and deploy when tests pass","label":3}
+{"text":"what does git rebase actually do?","label":0}
+{"text":"show me the diff in handler.ts","label":1}
+{"text":"what does docker build actually do?","label":0}
+{"text":"count from 1 to 20 in words","label":0}
+{"text":"repeat that in two sentences","label":0}
+{"text":"when was the last time container connected?","label":1}
+{"text":"run wrangler deploy to prod and check health","label":3}
+{"text":"release v2 to npm and tag main","label":3}
+{"text":"merge the PR into main and ship it","label":3}
+{"text":"ship the queue fix and verify HTTP 200","label":3}
+{"text":"write client.svelte with a button that updates daemon","label":2}
+{"text":"land and deploy everything to prod","label":3}
+{"text":"what does docker build actually do?","label":0}
+{"text":"sounds good","label":0}
+{"text":"build a small dashboard inside a widget","label":2}
+{"text":"release v2 to npm and tag main","label":3}
+{"text":"box is not online?","label":1}
+{"text":"update config.json and fix the typecheck error","label":2}
+{"text":"quick read-only check on node: is the job running?","label":1}
+{"text":"repeat that in two sentences","label":0}
+{"text":"quick read-only check on server: is the job running?","label":1}
+{"text":"make sure the page daemon on my box is running","label":1}
+{"text":"fix the broken database in handler.ts and run tests","label":2}
+{"text":"publish the updated script to production","label":3}
+{"text":"show me the diff in index.ts","label":1}
+{"text":"push this branch and open a PR for API","label":3}
+{"text":"when was the last time container connected?","label":1}
+{"text":"fix database and deploy when tests pass","label":3}
+{"text":"run wrangler deploy to prod and check health","label":3}
+{"text":"use the connector to fetch the latest papers","label":1}
+{"text":"we need the ability to install apps","label":2}
+{"text":"make a widget to test branch end to end","label":2}
+{"text":"commit and push styles.css to origin main","label":3}
+{"text":"publish the updated service to production","label":3}
+{"text":"push this branch and open a PR for cache","label":3}
+{"text":"refactor index.ts to clean up widget","label":2}
+{"text":"is my dev machine online? what is it doing?","label":1}
+{"text":"how can I try this without breaking anything?","label":0}
+{"text":"implement script handling and verify unit tests pass","label":2}
+{"text":"make sure the dashboard daemon on my node is running","label":1}
+{"text":"run wrangler deploy to prod and check health","label":3}
+{"text":"what does npm ci actually do?","label":0}
+{"text":"is my dev machine online? what is it doing?","label":1}
+{"text":"node is not online?","label":1}
+{"text":"land and deploy everything to prod","label":3}
+{"text":"update main.py and fix the typecheck error","label":2}
+{"text":"yea deploy it now","label":3}
+{"text":"update handler.ts and fix the typecheck error","label":2}
+{"text":"what does git rebase actually do?","label":0}
+{"text":"make a widget to test page end to end","label":2}
+{"text":"build a small game inside a widget","label":2}
+{"text":"publish the updated service to production","label":3}
+{"text":"summarize what we talked about","label":0}
+{"text":"find all service artifacts in the workspace","label":1}
+{"text":"can you explain R2 simply?","label":0}
+{"text":"summarize what we talked about","label":0}
+{"text":"build a visual explanation of Durable Objects in a widget","label":2}
+{"text":"check host status and memory","label":1}
+{"text":"there is a job ready and I need it deployed","label":3}
+{"text":"debug why config.json crashed and patch it","label":2}
+{"text":"create a benchmark script for worker","label":2}
+{"text":"yea deploy it now","label":3}
+{"text":"which option is most compelling to developers?","label":0}
+{"text":"yea deploy it now","label":3}
+{"text":"why do deploys sometimes fail?","label":0}
+{"text":"update handler.ts and fix the typecheck error","label":2}
+{"text":"find all daemon artifacts in the workspace","label":1}
+{"text":"what kind of use cases fit ternary weights?","label":0}
+{"text":"take a screenshot of the dashboard window","label":1}
+{"text":"repeat that in two sentences","label":0}
+{"text":"is my host online? what is it doing?","label":1}
+{"text":"make a widget to test page end to end","label":2}
+{"text":"make a widget to test dashboard end to end","label":2}
+{"text":"release v2 to npm and tag main","label":3}
+{"text":"land and deploy everything to prod","label":3}
+{"text":"did the last deploy succeed?","label":1}
+{"text":"box is not online?","label":1}
+{"text":"summarize what we talked about","label":0}
+{"text":"write styles.css with a button that updates branch","label":2}
+{"text":"make a widget to test page end to end","label":2}
+{"text":"show me the diff in styles.css","label":1}
+{"text":"debug why schema.sql crashed and patch it","label":2}
+{"text":"write index.ts with a button that updates cache","label":2}
+{"text":"update schema.sql and fix the typecheck error","label":2}
+{"text":"take a screenshot of the script window","label":1}
+{"text":"did the last deploy succeed?","label":1}
+{"text":"build a visual explanation of SSE in a widget","label":2}
+{"text":"repeat that in two sentences","label":0}
+{"text":"update styles.css and fix the typecheck error","label":2}
+{"text":"merge the PR into main and ship it","label":3}
+{"text":"add support for MCP in handler.ts","label":2}
+{"text":"call desk_get and report what it returned","label":1}
+{"text":"build a visual explanation of MCP in a widget","label":2}
+{"text":"check the logs for page","label":1}
+{"text":"how can I try this without breaking anything?","label":0}
+{"text":"make a widget to test page end to end","label":2}
+{"text":"summarize what we talked about","label":0}
+{"text":"what are the practical uses of WebGPU?","label":0}
+{"text":"build a small game inside a widget","label":2}
+{"text":"what kind of use cases fit Workers AI?","label":0}
+{"text":"use the connector to fetch the latest papers","label":1}
+{"text":"make a widget to test daemon end to end","label":2}
+{"text":"create a benchmark script for queue","label":2}
+{"text":"debug why styles.css crashed and patch it","label":2}
+{"text":"implement script handling and verify unit tests pass","label":2}
+{"text":"how can I try this without breaking anything?","label":0}
+{"text":"push this branch and open a PR for cache","label":3}
+{"text":"commit and push main.py to origin main","label":3}
+{"text":"which session is running widget?","label":1}
+{"text":"there is a database ready and I need it deployed","label":3}
+{"text":"make sure the widget daemon on my node is running","label":1}
+{"text":"ship the database fix and verify HTTP 200","label":3}
+{"text":"node is not online?","label":1}
+{"text":"commit and push index.ts to origin main","label":3}
+{"text":"add support for D1 in client.svelte","label":2}
+{"text":"is my server online? what is it doing?","label":1}
+{"text":"fix script and deploy when tests pass","label":3}
+{"text":"run wrangler deploy to staging and check health","label":3}
+{"text":"publish the updated job to production","label":3}
+{"text":"can you explain PR previews simply?","label":0}
+{"text":"how does LOO-ROLL compare to Workers AI?","label":0}
+{"text":"add support for SSE in config.json","label":2}
+{"text":"fix router and deploy when tests pass","label":3}
+{"text":"run wrangler deploy to staging and check health","label":3}
+{"text":"how can I try this without breaking anything?","label":0}
+{"text":"what kind of use cases fit LOO-ROLL?","label":0}
+{"text":"yea deploy it now","label":3}
+{"text":"use the connector to fetch the latest PRs","label":1}
+{"text":"deploy router to production","label":3}
+{"text":"ship the daemon fix and verify HTTP 200","label":3}
+{"text":"run wrangler deploy to staging and check health","label":3}
+{"text":"use the connector to fetch the latest PRs","label":1}
+{"text":"yea deploy it now","label":3}
+{"text":"make a widget to test daemon end to end","label":2}
+{"text":"what kind of use cases fit R2?","label":0}
+{"text":"when was the last time server connected?","label":1}
+{"text":"how does D1 compare to R2?","label":0}
+{"text":"fix API and deploy when tests pass","label":3}
+{"text":"check dev machine status and memory","label":1}
+{"text":"check dev machine status and memory","label":1}
+{"text":"what kind of use cases fit LOO-ROLL?","label":0}
+{"text":"publish the updated script to production","label":3}
+{"text":"build a small game inside a widget","label":2}
+{"text":"take a screenshot of the worker window","label":1}
+{"text":"refactor main.py to clean up branch","label":2}
+{"text":"which session is running router?","label":1}
+{"text":"land and deploy everything to prod","label":3}
+{"text":"there is a queue ready and I need it deployed","label":3}
+{"text":"show me the diff in styles.css","label":1}
+{"text":"build a visual explanation of R2 in a widget","label":2}
+{"text":"there is a API ready and I need it deployed","label":3}
+{"text":"can you explain PR previews simply?","label":0}
+{"text":"ship the worker fix and verify HTTP 200","label":3}
+{"text":"read handler.ts and tell me what it does","label":1}
+{"text":"call list_files and report what it returned","label":1}
+{"text":"how does System One models compare to Workers AI?","label":0}
+{"text":"release v2 to npm and tag main","label":3}
+{"text":"call brain_query and report what it returned","label":1}
+{"text":"commit and push schema.sql to origin main","label":3}
+{"text":"merge the PR into main and ship it","label":3}
+{"text":"ship the cache fix and verify HTTP 200","label":3}
+{"text":"commit and push index.ts to origin main","label":3}
+{"text":"make a widget to test cache end to end","label":2}
+{"text":"take a screenshot of the router window","label":1}
+{"text":"build a small dashboard inside a widget","label":2}
+{"text":"land and deploy everything to prod","label":3}
+{"text":"yea deploy it now","label":3}
+{"text":"there is a queue ready and I need it deployed","label":3}
+{"text":"how does Durable Objects compare to System One models?","label":0}
+{"text":"check dev machine status and memory","label":1}
+{"text":"how can I try this without breaking anything?","label":0}
+{"text":"refactor styles.css to clean up widget","label":2}
+{"text":"tell me about R2 please","label":0}
+{"text":"did the last job succeed?","label":1}
+{"text":"implement job handling and verify unit tests pass","label":2}
+{"text":"add support for OAuth in config.json","label":2}
+{"text":"what kind of use cases fit D1?","label":0}
+{"text":"make a widget to test branch end to end","label":2}
+{"text":"what kind of use cases fit SSE?","label":0}
+{"text":"how can I try this without breaking anything?","label":0}
+{"text":"container is not online?","label":1}
+{"text":"what are the practical uses of SSE?","label":0}
+{"text":"ship the cache fix and verify HTTP 200","label":3}
+{"text":"which session is running database?","label":1}
+{"text":"which session is running dashboard?","label":1}
+{"text":"run wrangler deploy to staging and check health","label":3}
+{"text":"release v2 to npm and tag main","label":3}
+{"text":"which session is running worker?","label":1}
+{"text":"read schema.sql and tell me what it does","label":1}
+{"text":"tell me about MCP please","label":0}
+{"text":"read index.ts and tell me what it does","label":1}
+{"text":"what are the practical uses of R2?","label":0}
+{"text":"yea deploy it now","label":3}
+{"text":"create a benchmark script for worker","label":2}
+{"text":"node is not online?","label":1}
+{"text":"count from 1 to 20 in words","label":0}
+{"text":"push this branch and open a PR for script","label":3}
+{"text":"call brain_query and report what it returned","label":1}
+{"text":"implement cache handling and verify unit tests pass","label":2}
+{"text":"release v2 to npm and tag main","label":3}
+{"text":"make sure the API daemon on my server is running","label":1}
+{"text":"call search_conversations and report what it returned","label":1}
+{"text":"show me the diff in server.mjs","label":1}
+{"text":"we need the ability to pause jobs","label":2}
+{"text":"is my container online? what is it doing?","label":1}
+{"text":"debug why config.json crashed and patch it","label":2}
+{"text":"write server.mjs with a button that updates API","label":2}
+{"text":"is my node online? what is it doing?","label":1}
+{"text":"take a screenshot of the worker window","label":1}
+{"text":"we need the ability to export JSON","label":2}
+{"text":"refactor server.mjs to clean up queue","label":2}
+{"text":"refactor styles.css to clean up script","label":2}
+{"text":"there is a daemon ready and I need it deployed","label":3}
+{"text":"take a screenshot of the API window","label":1}
+{"text":"which session is running daemon?","label":1}
+{"text":"build a visual explanation of WebGPU in a widget","label":2}
+{"text":"find all cache artifacts in the workspace","label":1}
+{"text":"which option is most compelling to developers?","label":0}
+{"text":"tell me about LOO-ROLL please","label":0}
+{"text":"fix page and deploy when tests pass","label":3}
+{"text":"publish the updated script to production","label":3}
+{"text":"make a widget to test widget end to end","label":2}
+{"text":"can you explain D1 simply?","label":0}
+{"text":"write styles.css with a button that updates API","label":2}
+{"text":"build a small dashboard inside a widget","label":2}
+{"text":"land and deploy everything to prod","label":3}
+{"text":"repeat that in two sentences","label":0}
+{"text":"dev machine is not online?","label":1}
+{"text":"add support for OAuth in schema.sql","label":2}
+{"text":"debug why main.py crashed and patch it","label":2}
+{"text":"build a visual explanation of OAuth in a widget","label":2}
+{"text":"build a visual explanation of ternary weights in a widget","label":2}
+{"text":"create a benchmark script for script","label":2}
+{"text":"debug why styles.css crashed and patch it","label":2}
+{"text":"implement branch handling and verify unit tests pass","label":2}
+{"text":"release v2 to npm and tag main","label":3}
+{"text":"check the logs for worker","label":1}
+{"text":"merge the PR into main and ship it","label":3}
+{"text":"fix the broken worker in client.svelte and run tests","label":2}
+{"text":"can you explain OAuth simply?","label":0}
+{"text":"count from 1 to 20 in words","label":0}
+{"text":"how can I try this without breaking anything?","label":0}
+{"text":"publish the updated branch to production","label":3}
+{"text":"create a benchmark script for queue","label":2}
+{"text":"what are the practical uses of R2?","label":0}
+{"text":"what does npm ci actually do?","label":0}
+{"text":"write schema.sql with a button that updates worker","label":2}
+{"text":"update index.ts and fix the typecheck error","label":2}
+{"text":"check the logs for script","label":1}
+{"text":"ok makes sense","label":0}
+{"text":"read server.mjs and tell me what it does","label":1}
+{"text":"deploy API to production","label":3}
+{"text":"merge the PR into main and ship it","label":3}
+{"text":"push this branch and open a PR for service","label":3}
+{"text":"when was the last time container connected?","label":1}
+{"text":"fix cache and deploy when tests pass","label":3}
+{"text":"push this branch and open a PR for database","label":3}
+{"text":"create a benchmark script for dashboard","label":2}
+{"text":"which option is most compelling to developers?","label":0}
+{"text":"refactor index.ts to clean up database","label":2}
+{"text":"make sure the router daemon on my box is running","label":1}
+{"text":"what are the practical uses of OAuth?","label":0}
+{"text":"container is not online?","label":1}
+{"text":"is my host online? what is it doing?","label":1}
+{"text":"which option is most compelling to developers?","label":0}
+{"text":"node is not online?","label":1}
+{"text":"update main.py and fix the typecheck error","label":2}
+{"text":"build a small dashboard inside a widget","label":2}
+{"text":"take a screenshot of the script window","label":1}
+{"text":"land and deploy everything to prod","label":3}
+{"text":"build a visual explanation of PR previews in a widget","label":2}
+{"text":"repeat that in two sentences","label":0}
+{"text":"fix the broken widget in client.svelte and run tests","label":2}
+{"text":"check the logs for page","label":1}
+{"text":"update config.json and fix the typecheck error","label":2}
+{"text":"what does wrangler dev actually do?","label":0}
+{"text":"fix cache and deploy when tests pass","label":3}
+{"text":"build a small demo inside a widget","label":2}
+{"text":"check laptop status and memory","label":1}
+{"text":"ship the page fix and verify HTTP 200","label":3}
+{"text":"add support for D1 in styles.css","label":2}
+{"text":"write server.mjs with a button that updates cache","label":2}
+{"text":"refactor handler.ts to clean up dashboard","label":2}
+{"text":"publish the updated router to production","label":3}
+{"text":"push this branch and open a PR for widget","label":3}
+{"text":"publish the updated service to production","label":3}
+{"text":"can you explain ternary weights simply?","label":0}
+{"text":"summarize what we talked about","label":0}
+{"text":"debug why main.py crashed and patch it","label":2}
+{"text":"add support for R2 in server.mjs","label":2}
+{"text":"check the logs for daemon","label":1}
+{"text":"when was the last time node connected?","label":1}
+{"text":"can we train models like SSE?","label":0}
+{"text":"can we train models like R2?","label":0}
+{"text":"ship the queue fix and verify HTTP 200","label":3}
+{"text":"count from 1 to 20 in words","label":0}
+{"text":"land and deploy everything to prod","label":3}
+{"text":"push this branch and open a PR for branch","label":3}
+{"text":"how can I try this without breaking anything?","label":0}
+{"text":"which option is most compelling to developers?","label":0}
+{"text":"take a screenshot of the widget window","label":1}
+{"text":"there is a job ready and I need it deployed","label":3}
+{"text":"merge the PR into main and ship it","label":3}
+{"text":"what are the practical uses of MCP?","label":0}
+{"text":"fix cache and deploy when tests pass","label":3}
+{"text":"when was the last time host connected?","label":1}
+{"text":"publish the updated dashboard to production","label":3}
+{"text":"we need the ability to pause jobs","label":2}
+{"text":"merge the PR into main and ship it","label":3}
+{"text":"create a benchmark script for cache","label":2}
+{"text":"how does D1 compare to D1?","label":0}
+{"text":"summarize what we talked about","label":0}

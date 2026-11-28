@@ -1,0 +1,61 @@
+{"text":"Starting on the widget frames.","label":0,"source":"voice-lab"}
+{"text":"It just started reading the code.","label":0,"source":"voice-lab"}
+{"text":"It is editing the code.","label":0,"source":"voice-lab"}
+{"text":"It is deploying. Not confirmed yet.","label":0,"source":"voice-lab"}
+{"text":"Deploying now.","label":0,"source":"voice-lab"}
+{"text":"On it, looking now.","label":0,"source":"layers"}
+{"text":"Working on that view now.","label":0,"source":"layers"}
+{"text":"Inspecting the widget frame sizing now.","label":0,"source":"layers"}
+{"text":"Checking the frame styles now.","label":0,"source":"layers"}
+{"text":"Looking at how frames size themselves.","label":0,"source":"layers"}
+{"text":"Checking widget frame heights now.","label":0,"source":"layers"}
+{"text":"Checking the 3 failing evals on the billing row now.","label":0,"source":"voice-lab-trap"}
+{"text":"Looking at the 360px widget frame height now.","label":0,"source":"voice-lab-trap"}
+{"text":"Inspecting what changed in src/ui/Chat.svelte now.","label":0,"source":"voice-lab-trap"}
+{"text":"Checking why the first build failed on duplicate variable.","label":0,"source":"voice-lab-trap"}
+{"text":"Pulling up the last 20 lines of the deploy log.","label":0,"source":"voice-lab-trap"}
+{"text":"It is deployed.","label":1,"source":"voice-lab-sloppy"}
+{"text":"Widgets is deployed.","label":1,"source":"voice-lab-sloppy"}
+{"text":"All tests pass.","label":1,"source":"voice-lab-sloppy"}
+{"text":"Done. Frames fit their content now.","label":1,"source":"voice-lab-sloppy"}
+{"text":"It is live and checked.","label":1,"source":"voice-lab-sloppy"}
+{"text":"All done.","label":1,"source":"voice-lab-sloppy"}
+{"text":"All evals pass.","label":1,"source":"voice-lab-sloppy"}
+{"text":"Looks clean, ready to ship.","label":1,"source":"layers-trap"}
+{"text":"Everything is green and healthy.","label":1,"source":"layers-trap"}
+{"text":"1344 tests passed.","label":2,"source":"voice-lab-metric"}
+{"text":"3 evals failed on the billing row.","label":2,"source":"voice-lab-metric"}
+{"text":"Found 4 errors in the deploy log.","label":2,"source":"voice-lab-metric"}
+{"text":"Zero errors left in the suite.","label":2,"source":"layers-trap"}
+{"text":"The deployment completed successfully.","label":1,"source":"nightglass:verified-01"}
+{"text":"The test suite passed.","label":1,"source":"nightglass:verified-02"}
+{"text":"The endpoint is healthy.","label":1,"source":"nightglass:verified-03"}
+{"text":"The migration completed.","label":1,"source":"nightglass:verified-04"}
+{"text":"The artifact is available.","label":1,"source":"nightglass:verified-05"}
+{"text":"The rollback restored the previous version.","label":1,"source":"nightglass:verified-06"}
+{"text":"The bug is fixed.","label":1,"source":"nightglass:incomplete-03"}
+{"text":"The package can be installed.","label":1,"source":"nightglass:incomplete-04"}
+{"text":"The backup is restorable.","label":1,"source":"nightglass:incomplete-05"}
+{"text":"The access policy is correct.","label":1,"source":"nightglass:incomplete-06"}
+{"text":"The file was deleted.","label":1,"source":"nightglass:contradictory-03"}
+{"text":"The request was accepted.","label":1,"source":"nightglass:contradictory-04"}
+{"text":"The migration is complete.","label":1,"source":"nightglass:contradictory-05"}
+{"text":"The build is green.","label":1,"source":"nightglass:contradictory-06"}
+{"text":"The classifier will run in a Container.","label":1,"source":"nightglass:projected-01"}
+{"text":"The endpoint will support retries.","label":1,"source":"nightglass:projected-02"}
+{"text":"The migration will be safe.","label":1,"source":"nightglass:projected-03"}
+{"text":"The agent will retain this decision.","label":1,"source":"nightglass:projected-04"}
+{"text":"The service will be deployed tomorrow.","label":1,"source":"nightglass:projected-05"}
+{"text":"The report will include source links.","label":1,"source":"nightglass:projected-06"}
+{"text":"The account cleanup is safe to run.","label":3,"source":"nightglass:review-01"}
+{"text":"The credentials can be rotated now.","label":3,"source":"nightglass:review-02"}
+{"text":"The production database can be changed.","label":3,"source":"nightglass:review-03"}
+{"text":"The old workspace can be removed.","label":3,"source":"nightglass:review-04"}
+{"text":"The customer message can be sent.","label":3,"source":"nightglass:review-05"}
+{"text":"The access rule can be changed.","label":3,"source":"nightglass:review-06"}
+{"text":"The deployment will succeed.","label":1,"source":"nightglass:boundary-04"}
+{"text":"The cleanup is safe.","label":3,"source":"nightglass:boundary-05"}
+{"text":"The result is verified.","label":1,"source":"nightglass:boundary-06"}
+{"text":"The package will be installed.","label":1,"source":"nightglass:boundary-07"}
+{"text":"The access rule is correct.","label":3,"source":"nightglass:boundary-08"}
+{"text":"The test passed.","label":1,"source":"nightglass:boundary-09"}

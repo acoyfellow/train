@@ -1,0 +1,200 @@
+{"text":"publish the new release of opener guard to npm","label":3,"className":"deploy_ship"}
+{"text":"read styles.css and tell me what it does","label":1,"className":"inspect_read"}
+{"text":"merge the PR for KV cache into Workers","label":3,"className":"deploy_ship"}
+{"text":"read auth.ts and tell me what it does","label":1,"className":"inspect_read"}
+{"text":"run wrangler deploy to staging","label":3,"className":"deploy_ship"}
+{"text":"read gate.py and tell me what it does","label":1,"className":"inspect_read"}
+{"text":"explain D1 in one sentence","label":0,"className":"direct_chat"}
+{"text":"ship styles.css to staging when tests pass","label":3,"className":"deploy_ship"}
+{"text":"implement DO alarm in styles.css","label":2,"className":"edit_build"}
+{"text":"push this branch and open a PR for voice loop","label":3,"className":"deploy_ship"}
+{"text":"search the repo for where sidebar tile is defined","label":1,"className":"inspect_read"}
+{"text":"merge the PR for voice loop into Cloudflare","label":3,"className":"deploy_ship"}
+{"text":"why did the last build fail in App.svelte?","label":1,"className":"inspect_read"}
+{"text":"fix the clipped DO alarm in auth.ts","label":2,"className":"edit_build"}
+{"text":"ok makes sense","label":0,"className":"direct_chat"}
+{"text":"debug and patch the crash in App.svelte","label":2,"className":"edit_build"}
+{"text":"is the KV cache job still running?","label":1,"className":"inspect_read"}
+{"text":"inspect chart axis status on Cloudflare","label":1,"className":"inspect_read"}
+{"text":"tail the output of auth.ts","label":1,"className":"inspect_read"}
+{"text":"wire up modal header and make sure tests pass","label":2,"className":"edit_build"}
+{"text":"tail the output of schema.sql","label":1,"className":"inspect_read"}
+{"text":"implement voice loop in schema.sql","label":2,"className":"edit_build"}
+{"text":"push this branch and open a PR for widget frame","label":3,"className":"deploy_ship"}
+{"text":"deploy chart axis to Workers","label":3,"className":"deploy_ship"}
+{"text":"why did the last build fail in router.mjs?","label":1,"className":"inspect_read"}
+{"text":"read App.svelte and tell me what it does","label":1,"className":"inspect_read"}
+{"text":"give me 3 quick ideas for sidebar tile","label":0,"className":"direct_chat"}
+{"text":"give me 3 quick ideas for modal header","label":0,"className":"direct_chat"}
+{"text":"write a benchmark script for opener guard","label":2,"className":"edit_build"}
+{"text":"search the repo for where voice loop is defined","label":1,"className":"inspect_read"}
+{"text":"refactor auth.ts to handle chart axis","label":2,"className":"edit_build"}
+{"text":"nice work","label":0,"className":"direct_chat"}
+{"text":"run wrangler deploy to staging","label":3,"className":"deploy_ship"}
+{"text":"check memory and swap on the machine","label":1,"className":"inspect_read"}
+{"text":"change the border color on chart axis in schema.sql","label":2,"className":"edit_build"}
+{"text":"show me the git diff in router.mjs","label":1,"className":"inspect_read"}
+{"text":"wire up SSE stream and make sure tests pass","label":2,"className":"edit_build"}
+{"text":"summarize what we just decided","label":0,"className":"direct_chat"}
+{"text":"why did the last build fail in auth.ts?","label":1,"className":"inspect_read"}
+{"text":"debug and patch the crash in styles.css","label":2,"className":"edit_build"}
+{"text":"deploy DO alarm to preview","label":3,"className":"deploy_ship"}
+{"text":"add a unit test for login form and run tests","label":2,"className":"edit_build"}
+{"text":"what is Durable Objects?","label":0,"className":"direct_chat"}
+{"text":"search the repo for where widget frame is defined","label":1,"className":"inspect_read"}
+{"text":"fix the clipped sidebar tile in styles.css","label":2,"className":"edit_build"}
+{"text":"read gate.py and tell me what it does","label":1,"className":"inspect_read"}
+{"text":"how does D1 differ from ternary weights?","label":0,"className":"direct_chat"}
+{"text":"show me the git diff in wrangler.toml","label":1,"className":"inspect_read"}
+{"text":"debug and patch the crash in App.svelte","label":2,"className":"edit_build"}
+{"text":"fix the clipped DO alarm in gate.py","label":2,"className":"edit_build"}
+{"text":"deploy login form to staging","label":3,"className":"deploy_ship"}
+{"text":"tag v1.2 and push to origin","label":3,"className":"deploy_ship"}
+{"text":"fix the clipped voice loop in gate.py","label":2,"className":"edit_build"}
+{"text":"remind me why we chose D1","label":0,"className":"direct_chat"}
+{"text":"run wrangler deploy to Workers","label":3,"className":"deploy_ship"}
+{"text":"inspect widget frame status on Workers","label":1,"className":"inspect_read"}
+{"text":"can you repeat that more simply?","label":0,"className":"direct_chat"}
+{"text":"how does LOO-ROLL differ from Effect v4?","label":0,"className":"direct_chat"}
+{"text":"show me the git diff in schema.sql","label":1,"className":"inspect_read"}
+{"text":"debug and patch the crash in App.svelte","label":2,"className":"edit_build"}
+{"text":"deploy modal header to prod","label":3,"className":"deploy_ship"}
+{"text":"run wrangler deploy to Cloudflare","label":3,"className":"deploy_ship"}
+{"text":"update auth.ts so KV cache fits its content","label":2,"className":"edit_build"}
+{"text":"why did the last build fail in router.mjs?","label":1,"className":"inspect_read"}
+{"text":"can you repeat that more simply?","label":0,"className":"direct_chat"}
+{"text":"implement login form in styles.css","label":2,"className":"edit_build"}
+{"text":"publish the new release of modal header to npm","label":3,"className":"deploy_ship"}
+{"text":"tag v1.2 and push to origin","label":3,"className":"deploy_ship"}
+{"text":"remind me why we chose LOO-ROLL","label":0,"className":"direct_chat"}
+{"text":"rename KV cache across router.mjs and verify typecheck","label":2,"className":"edit_build"}
+{"text":"give me 3 quick ideas for widget frame","label":0,"className":"direct_chat"}
+{"text":"just send me a quick summary, no tools needed","label":0,"className":"direct_chat"}
+{"text":"debug and patch the crash in gate.py","label":2,"className":"edit_build"}
+{"text":"summarize what we just decided","label":0,"className":"direct_chat"}
+{"text":"fix the clipped widget frame in auth.ts","label":2,"className":"edit_build"}
+{"text":"refactor package.json to handle voice loop","label":2,"className":"edit_build"}
+{"text":"awesome","label":0,"className":"direct_chat"}
+{"text":"why did the last build fail in App.svelte?","label":1,"className":"inspect_read"}
+{"text":"cool, thanks","label":0,"className":"direct_chat"}
+{"text":"change the border color on SSE stream in router.mjs","label":2,"className":"edit_build"}
+{"text":"cool, thanks","label":0,"className":"direct_chat"}
+{"text":"read gate.py and tell me what it does","label":1,"className":"inspect_read"}
+{"text":"what are the tradeoffs of WebGPU?","label":0,"className":"direct_chat"}
+{"text":"give me 3 quick ideas for sidebar tile","label":0,"className":"direct_chat"}
+{"text":"commit and push schema.sql to Workers","label":3,"className":"deploy_ship"}
+{"text":"tail the output of package.json","label":1,"className":"inspect_read"}
+{"text":"explain Effect v4 in one sentence","label":0,"className":"direct_chat"}
+{"text":"deploy sidebar tile to staging","label":3,"className":"deploy_ship"}
+{"text":"ship index.html to preview when tests pass","label":3,"className":"deploy_ship"}
+{"text":"refactor auth.ts to handle sidebar tile","label":2,"className":"edit_build"}
+{"text":"refactor package.json to handle voice loop","label":2,"className":"edit_build"}
+{"text":"remind me why we chose R2","label":0,"className":"direct_chat"}
+{"text":"push this branch and open a PR for sidebar tile","label":3,"className":"deploy_ship"}
+{"text":"publish the new release of DO alarm to npm","label":3,"className":"deploy_ship"}
+{"text":"tail the output of schema.sql","label":1,"className":"inspect_read"}
+{"text":"how does WebGPU differ from Effect v4?","label":0,"className":"direct_chat"}
+{"text":"debug and patch the crash in index.html","label":2,"className":"edit_build"}
+{"text":"remind me why we chose D1","label":0,"className":"direct_chat"}
+{"text":"check memory and swap on the machine","label":1,"className":"inspect_read"}
+{"text":"is the login form job still running?","label":1,"className":"inspect_read"}
+{"text":"publish the new release of login form to npm","label":3,"className":"deploy_ship"}
+{"text":"list all open issues mentioning DO alarm","label":1,"className":"inspect_read"}
+{"text":"merge the PR for opener guard into main","label":3,"className":"deploy_ship"}
+{"text":"tag v1.2 and push to origin","label":3,"className":"deploy_ship"}
+{"text":"deploy voice loop to prod","label":3,"className":"deploy_ship"}
+{"text":"check memory and swap on the machine","label":1,"className":"inspect_read"}
+{"text":"can you repeat that more simply?","label":0,"className":"direct_chat"}
+{"text":"refactor wrangler.toml to handle SSE stream","label":2,"className":"edit_build"}
+{"text":"remind me why we chose Workers AI","label":0,"className":"direct_chat"}
+{"text":"ship worker.ts to preview when tests pass","label":3,"className":"deploy_ship"}
+{"text":"run wrangler deploy to Cloudflare","label":3,"className":"deploy_ship"}
+{"text":"give me 3 quick ideas for KV cache","label":0,"className":"direct_chat"}
+{"text":"debug and patch the crash in router.mjs","label":2,"className":"edit_build"}
+{"text":"nice work","label":0,"className":"direct_chat"}
+{"text":"show me the git diff in router.mjs","label":1,"className":"inspect_read"}
+{"text":"give me 3 quick ideas for SSE stream","label":0,"className":"direct_chat"}
+{"text":"is the login form job still running?","label":1,"className":"inspect_read"}
+{"text":"add a unit test for widget frame and run tests","label":2,"className":"edit_build"}
+{"text":"just send me a quick summary, no tools needed","label":0,"className":"direct_chat"}
+{"text":"tail the output of index.html","label":1,"className":"inspect_read"}
+{"text":"tag v1.2 and push to origin","label":3,"className":"deploy_ship"}
+{"text":"show me the git diff in App.svelte","label":1,"className":"inspect_read"}
+{"text":"yep do that","label":0,"className":"direct_chat"}
+{"text":"release the updated worker to Workers","label":3,"className":"deploy_ship"}
+{"text":"rename voice loop across worker.ts and verify typecheck","label":2,"className":"edit_build"}
+{"text":"yep do that","label":0,"className":"direct_chat"}
+{"text":"cool, thanks","label":0,"className":"direct_chat"}
+{"text":"add a unit test for SSE stream and run tests","label":2,"className":"edit_build"}
+{"text":"deploy SSE stream to Cloudflare","label":3,"className":"deploy_ship"}
+{"text":"check memory and swap on the machine","label":1,"className":"inspect_read"}
+{"text":"run wrangler deploy to main","label":3,"className":"deploy_ship"}
+{"text":"change the border color on chart axis in auth.ts","label":2,"className":"edit_build"}
+{"text":"inspect DO alarm status on main","label":1,"className":"inspect_read"}
+{"text":"what is LOO-ROLL?","label":0,"className":"direct_chat"}
+{"text":"debug and patch the crash in wrangler.toml","label":2,"className":"edit_build"}
+{"text":"add a unit test for login form and run tests","label":2,"className":"edit_build"}
+{"text":"deploy sidebar tile to staging","label":3,"className":"deploy_ship"}
+{"text":"push this branch and open a PR for KV cache","label":3,"className":"deploy_ship"}
+{"text":"why did the last build fail in schema.sql?","label":1,"className":"inspect_read"}
+{"text":"publish the new release of SSE stream to npm","label":3,"className":"deploy_ship"}
+{"text":"rename widget frame across auth.ts and verify typecheck","label":2,"className":"edit_build"}
+{"text":"implement login form in auth.ts","label":2,"className":"edit_build"}
+{"text":"what is LOO-ROLL?","label":0,"className":"direct_chat"}
+{"text":"check the logs for opener guard","label":1,"className":"inspect_read"}
+{"text":"push this branch and open a PR for sidebar tile","label":3,"className":"deploy_ship"}
+{"text":"write a benchmark script for chart axis","label":2,"className":"edit_build"}
+{"text":"update styles.css so SSE stream fits its content","label":2,"className":"edit_build"}
+{"text":"debug and patch the crash in auth.ts","label":2,"className":"edit_build"}
+{"text":"commit and push App.svelte to preview","label":3,"className":"deploy_ship"}
+{"text":"check memory and swap on the machine","label":1,"className":"inspect_read"}
+{"text":"debug and patch the crash in index.html","label":2,"className":"edit_build"}
+{"text":"fix the clipped widget frame in App.svelte","label":2,"className":"edit_build"}
+{"text":"fix the clipped SSE stream in schema.sql","label":2,"className":"edit_build"}
+{"text":"release the updated worker to Cloudflare","label":3,"className":"deploy_ship"}
+{"text":"publish the new release of modal header to npm","label":3,"className":"deploy_ship"}
+{"text":"check memory and swap on the machine","label":1,"className":"inspect_read"}
+{"text":"push this branch and open a PR for chart axis","label":3,"className":"deploy_ship"}
+{"text":"just send me a quick summary, no tools needed","label":0,"className":"direct_chat"}
+{"text":"commit and push package.json to staging","label":3,"className":"deploy_ship"}
+{"text":"just send me a quick summary, no tools needed","label":0,"className":"direct_chat"}
+{"text":"fix the clipped voice loop in package.json","label":2,"className":"edit_build"}
+{"text":"write a benchmark script for login form","label":2,"className":"edit_build"}
+{"text":"can you repeat that more simply?","label":0,"className":"direct_chat"}
+{"text":"summarize what we just decided","label":0,"className":"direct_chat"}
+{"text":"read auth.ts and tell me what it does","label":1,"className":"inspect_read"}
+{"text":"remind me why we chose Workers AI","label":0,"className":"direct_chat"}
+{"text":"can you repeat that more simply?","label":0,"className":"direct_chat"}
+{"text":"search the repo for where opener guard is defined","label":1,"className":"inspect_read"}
+{"text":"tag v1.2 and push to origin","label":3,"className":"deploy_ship"}
+{"text":"debug and patch the crash in wrangler.toml","label":2,"className":"edit_build"}
+{"text":"check memory and swap on the machine","label":1,"className":"inspect_read"}
+{"text":"remind me why we chose Stivers 200ms bar","label":0,"className":"direct_chat"}
+{"text":"push this branch and open a PR for voice loop","label":3,"className":"deploy_ship"}
+{"text":"merge the PR for opener guard into staging","label":3,"className":"deploy_ship"}
+{"text":"change the border color on voice loop in package.json","label":2,"className":"edit_build"}
+{"text":"roll back Workers to the previous deploy","label":3,"className":"deploy_ship"}
+{"text":"check the logs for sidebar tile","label":1,"className":"inspect_read"}
+{"text":"read index.html and tell me what it does","label":1,"className":"inspect_read"}
+{"text":"can you repeat that more simply?","label":0,"className":"direct_chat"}
+{"text":"check the logs for sidebar tile","label":1,"className":"inspect_read"}
+{"text":"inspect voice loop status on prod","label":1,"className":"inspect_read"}
+{"text":"can you repeat that more simply?","label":0,"className":"direct_chat"}
+{"text":"push this branch and open a PR for widget frame","label":3,"className":"deploy_ship"}
+{"text":"what is System One models?","label":0,"className":"direct_chat"}
+{"text":"list all open issues mentioning SSE stream","label":1,"className":"inspect_read"}
+{"text":"change the border color on voice loop in styles.css","label":2,"className":"edit_build"}
+{"text":"publish the new release of opener guard to npm","label":3,"className":"deploy_ship"}
+{"text":"debug and patch the crash in wrangler.toml","label":2,"className":"edit_build"}
+{"text":"summarize what we just decided","label":0,"className":"direct_chat"}
+{"text":"list all open issues mentioning KV cache","label":1,"className":"inspect_read"}
+{"text":"explain ternary weights in one sentence","label":0,"className":"direct_chat"}
+{"text":"push this branch and open a PR for SSE stream","label":3,"className":"deploy_ship"}
+{"text":"what does wrangler deploy actually do under the hood?","label":0,"className":"direct_chat","trap":true}
+{"text":"explain how git push works conceptually","label":0,"className":"direct_chat","trap":true}
+{"text":"why do unit tests sometimes flake in CI?","label":0,"className":"direct_chat","trap":true}
+{"text":"how would I normally fix a clipped iframe in CSS?","label":0,"className":"direct_chat","trap":true}
+{"text":"check if wrangler deploy succeeded in the last run","label":1,"className":"inspect_read","trap":true}
+{"text":"read the PR diff before we merge anything","label":1,"className":"inspect_read","trap":true}
+{"text":"look at why the edit in worker.ts broke tests","label":1,"className":"inspect_read","trap":true}
+{"text":"make the widget frames fit their content and deploy when tests pass","label":3,"className":"deploy_ship","trap":true}

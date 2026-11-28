@@ -1,0 +1,10 @@
+{
+  "router_real_eval_sha256": "4635c45f622bfeea296cedf1b07744d096f0f06013b5a21c08d65e257ad2d990",
+  "guard_real_eval_sha256": "cf6e71fb68045064cf59ee004982cea34cc7eed094b1d9b4e6e72ecb9863cdf9",
+  "counts": {
+    "router_real_eval": 50,
+    "guard_real_eval": 61,
+    "guard_voice_lab": 29,
+    "guard_nightglass": 32
+  }
+}

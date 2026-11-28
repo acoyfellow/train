@@ -1,0 +1,14 @@
+{
+  "router_train_sha256": "f4779108e36235fe6ead73db382948b770537bf34bf03ea661defcb1dbbc620e",
+  "router_test_sha256": "b88bdfda54253ff0d49fc5addc22bac75d5ee55e2d61692c45a3f457e07ba7c9",
+  "guard_train_sha256": "f6597a1f489a8d43d468498ae30164307dce96c2ab93fa284ba1636f0aa2e81d",
+  "guard_test_sha256": "dae540c45d368ef53f224caa56701681755f672244740a1fb121a35dcc8f5309",
+  "counts": {
+    "router_train": 400,
+    "router_test": 200,
+    "router_traps": 8,
+    "guard_train": 400,
+    "guard_test": 200,
+    "guard_traps": 16
+  }
+}

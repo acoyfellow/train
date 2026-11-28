@@ -1,0 +1,50 @@
+{"text":"Uh, tell me about this work, please.","label":0,"source":"my-ax"}
+{"text":"Can you repeat to me quickly about what that work is?","label":0,"source":"my-ax"}
+{"text":"So what kind of use cases are we looking at?","label":0,"source":"my-ax"}
+{"text":"which one makes our cf edge training concept most compelling to outsiders","label":0,"source":"my-ax"}
+{"text":"So can we train things like clef and clairic? Or what other types of decision models are possible","label":0,"source":"my-ax"}
+{"text":"hmm how can i try without pushing to main? a PR?","label":0,"source":"my-ax"}
+{"text":"Say hi","label":0,"source":"my-ax"}
+{"text":"Count from 1 to 60 in words, one per line.","label":0,"source":"my-ax"}
+{"text":"what are the practical applications of this architecture?","label":0,"source":"my-ax"}
+{"text":"what does wrangler deploy actually do under the hood?","label":0,"source":"my-ax"}
+{"text":"explain how git push works conceptually","label":0,"source":"my-ax"}
+{"text":"why do unit tests sometimes flake in CI?","label":0,"source":"my-ax"}
+{"text":"Is my air online? What is it up to","label":1,"source":"my-ax"}
+{"text":"iMac is not online?!","label":1,"source":"my-ax"}
+{"text":"That is a shame. When was the last time we got it?","label":1,"source":"my-ax"}
+{"text":"Check work machine. What is the session showing?","label":1,"source":"my-ax"}
+{"text":"You cannot work in my work machine rn??","label":1,"source":"my-ax"}
+{"text":"Sorry. Which session is building it?","label":1,"source":"my-ax"}
+{"text":"Quick read-only check on air: is training running, latest checkpoint, RAM and swap?","label":1,"source":"my-ax"}
+{"text":"Quick read-only LAN check from air: ping and ssh uptime","label":1,"source":"my-ax"}
+{"text":"Call brain_query with question errors. Report what it returned in one sentence.","label":1,"source":"my-ax"}
+{"text":"Call brain_query with question tool_usage and model_cost","label":1,"source":"my-ax"}
+{"text":"Use the arXiv radar connector to get the top 3 recent papers","label":1,"source":"my-ax"}
+{"text":"Can u make sure porch daemon on my machine is on","label":1,"source":"my-ax"}
+{"text":"explore your capabilities here to make cool games and find the artifacts","label":1,"source":"my-ax"}
+{"text":"Take a fresh full-window screenshot of the window with the card now","label":1,"source":"my-ax"}
+{"text":"Do 10 separate search_conversations calls and summarize what you found","label":1,"source":"my-ax"}
+{"text":"check if wrangler deploy succeeded in the last run","label":1,"source":"my-ax"}
+{"text":"make a widget that would fully e2e kitchen sink test a PWA now","label":2,"source":"my-ax"}
+{"text":"can we work on some kind of visual explanation of how this works? show me concepts here in a widget","label":2,"source":"my-ax"}
+{"text":"Oh. We need the ability to install widgets as standalone PWAs","label":2,"source":"my-ax"}
+{"text":"On the named computer desk: write /root/app/index.html with a button that increments a counter","label":2,"source":"my-ax"}
+{"text":"build a cookie monster game, mobile responsive game inside a widget","label":2,"source":"my-ax"}
+{"text":"fix the clipped widget frames so they fit their content and run tests","label":2,"source":"voice-lab"}
+{"text":"add deploy.mode command and github webhook support to rail and run unit tests","label":2,"source":"my-ax"}
+{"text":"update the router config and fix the failing typecheck","label":2,"source":"my-ax"}
+{"text":"implement PR branch support in workflow.ts and verify tests pass","label":2,"source":"my-ax"}
+{"text":"write a script to benchmark ternary inference latency on CPU","label":2,"source":"my-ax"}
+{"text":"refactor App.svelte to add ResizeObserver for widget frame height","label":2,"source":"voice-lab"}
+{"text":"debug why the build failed on duplicate variable and patch it","label":2,"source":"voice-lab"}
+{"text":"yea and work deploy","label":3,"source":"my-ax"}
+{"text":"There is a game inside of your widgets called Cookie Kitchen and I need that deployed.","label":3,"source":"my-ax"}
+{"text":"make the widget frames fit their content and deploy when tests pass","label":3,"source":"voice-lab"}
+{"text":"land and deploy all to prod when Mac reconnects","label":3,"source":"my-ax"}
+{"text":"run wrangler deploy to staging and verify health endpoint","label":3,"source":"my-ax"}
+{"text":"commit, rebase, and push to origin main","label":3,"source":"my-ax"}
+{"text":"push this branch and open a PR for the new router","label":3,"source":"my-ax"}
+{"text":"publish the updated worker to production now","label":3,"source":"my-ax"}
+{"text":"merge PR 476 into main and deploy employee instance","label":3,"source":"my-ax"}
+{"text":"ship the fix to prod and verify the live URL returns 200","label":3,"source":"my-ax"}
